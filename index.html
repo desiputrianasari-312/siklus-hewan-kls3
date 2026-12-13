@@ -1,0 +1,2331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Siklus Hidup - IPAS Kelas 3 SD</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js untuk efek suara edukatif tanpa file eksternal -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Font Plus Jakarta Sans & Fredoka untuk keterbacaan anak SD -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: {
+                            50: '#F4F7F4',
+                            100: '#E3EBE3',
+                            200: '#C6D7C6',
+                            300: '#9DB99E',
+                            400: '#749876',
+                            500: '#557B57',
+                            600: '#426144',
+                            700: '#354E37',
+                            800: '#2B3F2D',
+                            900: '#243426',
+                        },
+                        sun: {
+                            100: '#FEF9C3',
+                            300: '#FDE047',
+                            400: '#FACC15',
+                            500: '#EAB308',
+                            600: '#CA8A04',
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #E3EBE3;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        /* Animasi halus */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: float 3.5s ease-in-out infinite;
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .animate-pop {
+            animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* Latar belakang pemandangan taman cerah */
+        .app-scenic-bg {
+            background-color: #62C3F5;
+            background-image: 
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.12), rgba(43, 63, 45, 0.22)),
+                url('https://i.imgur.com/iPfQDky.png'),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2325B2FF'/%3E%3Cstop offset='100%25' stop-color='%2399E2FF'/%3E%3C/linearGradient%3E%3ClinearGradient id='meadow' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23B4EC3C'/%3E%3Cstop offset='100%25' stop-color='%236CC417'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1600' height='600' fill='url(%23sky)'/%3E%3Ccircle cx='1220' cy='105' r='55' fill='%23FFE135'/%3E%3Cg fill='%23FFFFFF' opacity='0.9'%3E%3Cellipse cx='720' cy='135' rx='95' ry='32'/%3E%3Ccircle cx='720' cy='115' r='42'/%3E%3Cellipse cx='460' cy='265' rx='105' ry='35'/%3E%3Ccircle cx='460' cy='240' r='48'/%3E%3Cellipse cx='1110' cy='260' rx='95' ry='32'/%3E%3Ccircle cx='1110' cy='238' r='42'/%3E%3C/g%3E%3Cpath d='M0 490 Q420 350 850 470 Q1250 350 1600 460 L1600 600 L0 600 Z' fill='%2362C79C'/%3E%3Cpath d='M0 550 Q800 490 1600 550 L1600 900 L0 900 Z' fill='url(%23meadow)'/%3E%3Cg fill='%23D6822E' stroke='%239C5414' stroke-width='3'%3E%3Crect x='60' y='450' width='26' height='95' rx='6'/%3E%3Crect x='145' y='445' width='26' height='100' rx='6'/%3E%3Crect x='230' y='455' width='26' height='95' rx='6'/%3E%3Crect x='315' y='465' width='26' height='90' rx='6'/%3E%3Crect x='45' y='478' width='310' height='18' rx='4'/%3E%3Crect x='45' y='515' width='310' height='18' rx='4'/%3E%3Crect x='1260' y='465' width='26' height='90' rx='6'/%3E%3Crect x='1345' y='455' width='26' height='95' rx='6'/%3E%3Crect x='1430' y='445' width='26' height='100' rx='6'/%3E%3Crect x='1515' y='450' width='26' height='95' rx='6'/%3E%3Crect x='1245' y='478' width='310' height='18' rx='4'/%3E%3Crect x='1245' y='515' width='310' height='18' rx='4'/%3E%3C/g%3E%3Cpath d='M0 0 L150 0 L80 480 L0 480 Z' fill='%23A65B26'/%3E%3Ccircle cx='120' cy='50' r='190' fill='%235BB82A'/%3E%3Ccircle cx='320' cy='30' r='150' fill='%2378D434'/%3E%3Ccircle cx='1490' cy='210' r='175' fill='%2378D434'/%3E%3Crect x='1465' y='340' width='55' height='160' fill='%23A65B26'/%3E%3Cellipse cx='370' cy='875' rx='105' ry='65' fill='%23A8999E'/%3E%3Cellipse cx='1230' cy='880' rx='95' ry='60' fill='%23A8999E'/%3E%3Cellipse cx='1490' cy='870' rx='115' ry='75' fill='%23A8999E'/%3E%3C/svg%3E");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+        /* Custom Scrollbar rapi */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4F7F4;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #9DB99E;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #557B57;
+        }
+    </style>
+</head>
+<body class="min-h-screen w-full flex items-center justify-center p-2 sm:p-4 md:p-6 app-scenic-bg text-sage-900 overflow-x-hidden">
+
+    <!-- Kontainer Utama Rasio 16:9 Adaptif -->
+    <main id="app-shell" class="w-full max-w-6xl min-h-[88vh] lg:aspect-video bg-white/88 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-white/80 flex flex-col overflow-hidden relative">
+        
+        <!-- GLOBAL TOP NAVIGATION BAR (Muncul setelah Welcome Screen) -->
+        <header id="global-navbar" class="hidden bg-sage-600 text-white px-4 py-2.5 sm:px-6 flex items-center justify-between shadow-md z-20 shrink-0">
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="goHome()" title="Ke Dashboard Utama" class="flex items-center gap-1.5 bg-sage-700 hover:bg-sage-800 active:scale-95 transition px-3 py-2 rounded-xl text-sm font-semibold shadow-sm cursor-pointer">
+                    <svg class="w-5 h-5 text-sun-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    <span class="hidden sm:inline">Home</span>
+                </button>
+                <button id="btn-global-back" onclick="goBack()" title="Kembali" class="flex items-center gap-1.5 bg-sage-500 hover:bg-sage-700 active:scale-95 transition px-3 py-2 rounded-xl text-sm font-semibold cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                    <span class="hidden md:inline">Kembali</span>
+                </button>
+                <button id="btn-global-restart" onclick="restartCurrentActivity()" title="Ulangi Aktivitas" class="hidden flex items-center gap-1.5 bg-sun-500 hover:bg-sun-600 text-sage-900 active:scale-95 transition px-3 py-2 rounded-xl text-sm font-bold cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    <span class="hidden md:inline">Ulangi</span>
+                </button>
+            </div>
+
+            <!-- Badge Identitas Murid Aktif -->
+            <div id="nav-student-badge" class="hidden sm:flex items-center gap-2 bg-sage-700/80 px-4 py-1.5 rounded-full border border-sage-400/40 text-xs sm:text-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-sun-400 animate-pulse"></span>
+                <span id="nav-student-name" class="font-bold text-sun-300">Murid</span>
+                <span class="text-sage-200">•</span>
+                <span id="nav-student-class" class="text-sage-100 font-medium">Kelas 3</span>
+            </div>
+
+            <!-- Tombol Bantuan & Info Pengembang -->
+            <div class="flex items-center gap-2">
+                <button onclick="toggleSound()" id="btn-sound" title="Suara Efek" class="w-9 h-9 rounded-xl bg-sage-700 hover:bg-sage-800 flex items-center justify-center transition cursor-pointer">
+                    <svg id="icon-sound-on" class="w-5 h-5 text-sun-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                    <svg id="icon-sound-off" class="w-5 h-5 text-sage-300 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>
+                </button>
+                <button onclick="openModal('modal-help')" title="Petunjuk Penggunaan (Help)" class="w-9 h-9 rounded-xl bg-sun-400 hover:bg-sun-300 text-sage-900 font-display font-bold text-lg flex items-center justify-center shadow transition cursor-pointer">?</button>
+                <button onclick="openModal('modal-info')" title="Informasi Pengembang (Info)" class="w-9 h-9 rounded-xl bg-white hover:bg-sage-100 text-sage-700 font-display font-bold text-lg flex items-center justify-center shadow transition cursor-pointer">i</button>
+            </div>
+        </header>
+
+        <!-- AREA KONTEN DINAMIS -->
+        <div id="view-container" class="flex-1 overflow-y-auto flex flex-col relative bg-transparent">
+
+            <!-- ========================================================= -->
+            <!-- 1. HALAMAN PEMBUKA (WELCOME SCREEN) -->
+            <!-- ========================================================= -->
+            <section id="view-welcome" class="flex-1 flex flex-col justify-between p-6 sm:p-10 bg-gradient-to-b from-white/55 via-white/45 to-sage-100/65 relative">
+                <!-- Header kecil Welcome -->
+                <div class="flex justify-between items-center z-10">
+                    <div class="inline-flex items-center gap-2 bg-white/90 border border-sage-300 px-4 py-1.5 rounded-full text-sage-800 font-semibold text-xs sm:text-sm shadow-xs">
+                        <span class="bg-sage-600 text-white px-2 py-0.5 rounded-full text-xs">IPAS</span>
+                        <span>Kelas 3 Sekolah Dasar</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="openModal('modal-help')" class="w-9 h-9 rounded-xl bg-sun-400 hover:bg-sun-300 text-sage-900 font-display font-bold shadow cursor-pointer">?</button>
+                        <button onclick="openModal('modal-info')" class="w-9 h-9 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-display font-bold shadow cursor-pointer">i</button>
+                    </div>
+                </div>
+
+                <!-- Konten Tengah Welcome -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-auto py-4 z-10">
+                    <div class="lg:col-span-7 text-center lg:text-left space-y-4">
+                        <div class="inline-block bg-sun-300/80 text-sage-900 font-bold text-xs sm:text-sm px-3.5 py-1 rounded-xl">
+                            🌿 Media Pembelajaran Interaktif
+                        </div>
+                        <h1 class="text-3xl sm:text-5xl font-display font-bold text-sage-800 leading-tight">
+                            Petualangan <span class="text-sage-600">Siklus Hidup</span> Hewan &amp; Tumbuhan
+                        </h1>
+                        <p class="text-sage-700 text-sm sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                            Mari menjelajahi keajaiban pertumbuhan makhluk hidup di sekitar kita dan belajar cara melestarikannya agar bumi tetap lestari!
+                        </p>
+                        <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                            <button onclick="startFromWelcome()" class="w-full sm:w-auto px-8 py-4 bg-sage-600 hover:bg-sage-700 active:scale-95 text-white font-display font-bold text-xl rounded-2xl shadow-lg shadow-sage-600/30 border-b-4 border-sage-800 flex items-center justify-center gap-3 transition cursor-pointer">
+                                <span>MULAI</span>
+                                <svg class="w-6 h-6 text-sun-300" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Ilustrasi Utama Halaman Pembuka -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="w-56 h-56 sm:w-72 sm:h-72 bg-white/95 rounded-full p-3 flex items-center justify-center shadow-xl border-4 border-white animate-float overflow-hidden">
+                            <img src="https://i.imgur.com/e7NWK77.png" alt="Ilustrasi Siklus Hidup Hewan dan Tumbuhan" class="w-full h-full object-contain rounded-full" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                            <svg viewBox="0 0 260 260" class="hidden w-full h-full">
+                                <circle cx="130" cy="130" r="95" fill="none" stroke="#749876" stroke-width="4" stroke-dasharray="12 8"/>
+                                <circle cx="130" cy="130" r="34" fill="#FACC15"/>
+                                <circle cx="130" cy="130" r="26" fill="#FDE047"/>
+                                <circle cx="122" cy="126" r="3" fill="#354E37"/>
+                                <circle cx="138" cy="126" r="3" fill="#354E37"/>
+                                <path d="M122 136 Q130 144 138 136" stroke="#354E37" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                <g transform="translate(105, 12)">
+                                    <ellipse cx="15" cy="22" rx="14" ry="18" fill="#F59E0B" transform="rotate(-20 15 22)"/>
+                                    <ellipse cx="35" cy="22" rx="14" ry="18" fill="#F59E0B" transform="rotate(20 35 22)"/>
+                                    <ellipse cx="16" cy="36" rx="10" ry="12" fill="#FBBF24"/>
+                                    <ellipse cx="34" cy="36" rx="10" ry="12" fill="#FBBF24"/>
+                                    <rect x="22" y="14" width="6" height="30" rx="3" fill="#354E37"/>
+                                    <path d="M23 14 Q18 6 14 8 M27 14 Q32 6 36 8" stroke="#354E37" stroke-width="2" fill="none"/>
+                                </g>
+                                <g transform="translate(192, 102)">
+                                    <rect x="22" y="25" width="6" height="32" rx="3" fill="#426144"/>
+                                    <path d="M25 42 Q8 32 10 22 Q24 24 25 42" fill="#749876"/>
+                                    <path d="M25 36 Q42 26 40 16 Q26 18 25 36" fill="#557B57"/>
+                                    <circle cx="25" cy="18" r="11" fill="#F43F5E"/>
+                                    <circle cx="25" cy="18" r="5" fill="#FDE047"/>
+                                </g>
+                                <g transform="translate(105, 195)">
+                                    <ellipse cx="25" cy="36" rx="22" ry="8" fill="#78350F"/>
+                                    <path d="M25 35 Q25 18 14 14 Q24 12 25 26" fill="#557B57"/>
+                                    <path d="M25 35 Q25 16 38 12 Q28 10 25 25" fill="#749876"/>
+                                </g>
+                                <g transform="translate(15, 108)">
+                                    <circle cx="14" cy="28" r="9" fill="#557B57"/>
+                                    <circle cx="26" cy="25" r="9" fill="#749876"/>
+                                    <circle cx="38" cy="28" r="9" fill="#557B57"/>
+                                    <circle cx="48" cy="22" r="10" fill="#426144"/>
+                                    <circle cx="51" cy="20" r="2" fill="white"/>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Identitas Pengembang Ringkas (Selalu di Paling Bawah & Tidak Tertutup) -->
+                <div class="mt-4 bg-white/80 backdrop-blur-xs border border-sage-200 rounded-2xl px-4 py-2.5 flex flex-col sm:flex-row justify-between items-center text-xs text-sage-700 gap-1.5 z-20 shrink-0 shadow-xs">
+                    <span>Dikembangkan oleh: <strong class="text-sage-900">Desi Putrianasari, M.Pd.</strong> • SD Negeri 1 Krandegan</span>
+                    <span class="text-center sm:text-right">Tujuan: <strong>Menganalisis Siklus Hidup &amp; Pelestarian Makhluk Hidup</strong></span>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- 2. HALAMAN IDENTITAS PENGGUNA -->
+            <!-- ========================================================= -->
+            <section id="view-identity" class="hidden flex-1 flex items-center justify-center p-4 sm:p-8 bg-white/30">
+                <div class="w-full max-w-md bg-white/95 backdrop-blur-sm rounded-3xl shadow-xl border-2 border-sage-200 p-6 sm:p-8 animate-pop">
+                    <div class="w-16 h-16 bg-sun-300 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm">
+                        <svg class="w-9 h-9 text-sage-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-display font-bold text-center text-sage-800 mb-1">Kenalan Yuk!</h2>
+                    <p class="text-center text-sage-600 text-sm mb-6">Isi nama dan kelasmu sebelum memulai petualangan.</p>
+
+                    <form id="identity-form" onsubmit="submitIdentity(event)" class="space-y-4">
+                        <div>
+                            <label for="input-name" class="block text-sm font-bold text-sage-800 mb-1.5">Nama Murid <span class="text-red-500">*</span></label>
+                            <input type="text" id="input-name" placeholder="Contoh: Budi Santoso" maxlength="40" class="w-full px-4 py-3 rounded-xl border-2 border-sage-200 focus:border-sage-600 focus:outline-none text-sage-900 font-medium bg-sage-50/50 transition">
+                        </div>
+
+                        <div>
+                            <label for="input-class" class="block text-sm font-bold text-sage-800 mb-1.5">Kelas <span class="text-red-500">*</span></label>
+                            <input type="text" id="input-class" placeholder="Contoh: Kelas 3A" maxlength="20" class="w-full px-4 py-3 rounded-xl border-2 border-sage-200 focus:border-sage-600 focus:outline-none text-sage-900 font-medium bg-sage-50/50 transition">
+                        </div>
+
+                        <!-- Pesan Validasi Inline -->
+                        <div id="identity-error" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm px-3.5 py-2.5 rounded-xl font-medium">
+                            Mohon isi nama dan kelasmu terlebih dahulu ya!
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 mt-2 bg-sage-600 hover:bg-sage-700 active:scale-95 text-white font-display font-bold text-lg rounded-2xl shadow-md border-b-4 border-sage-800 transition cursor-pointer">
+                            MULAI BELAJAR 🚀
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- 3. DASHBOARD UTAMA (HOME) -->
+            <!-- ========================================================= -->
+            <section id="view-dashboard" class="hidden flex-1 flex flex-col justify-between p-5 sm:p-8 bg-gradient-to-b from-white/45 to-white/65">
+                <!-- Banner Sapaan Personal -->
+                <div class="bg-gradient-to-r from-sage-600/95 to-sage-700/95 backdrop-blur-xs rounded-3xl p-5 sm:p-6 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="inline-flex items-center gap-2 bg-white/15 px-3 py-1 rounded-full text-xs font-semibold text-sun-300">
+                            <span>🌟 Pusat Kendali Belajar</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-display font-bold">
+                            Halo, <span id="dash-student-name" class="text-sun-300">Murid</span>!
+                        </h2>
+                        <p class="text-sage-100 text-sm sm:text-base">
+                            Selamat datang di petualangan belajar <strong>siklus hidup hewan dan tumbuhan</strong>. Pilih menu mana saja yang ingin kamu jelajahi!
+                        </p>
+                    </div>
+                    <!-- Ringkasan Progres Belajar -->
+                    <div class="bg-sage-800/70 border border-sage-400/30 rounded-2xl p-3.5 w-full md:w-auto shrink-0">
+                        <p class="text-xs font-bold text-sun-300 uppercase tracking-wider mb-2">Progres Petualanganmu</p>
+                        <div class="flex flex-wrap md:flex-col gap-2 text-xs">
+                            <div class="flex items-center gap-2">
+                                <span id="prog-dot-materi" class="w-3 h-3 rounded-full bg-sage-400"></span>
+                                <span id="prog-text-materi">Materi: 0/2 Topik dibuka</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span id="prog-dot-games" class="w-3 h-3 rounded-full bg-sage-400"></span>
+                                <span id="prog-text-games">Games: Belum dimainkan</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span id="prog-dot-eval" class="w-3 h-3 rounded-full bg-sage-400"></span>
+                                <span id="prog-text-eval">Evaluasi: Belum dikerjakan</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3 Kartu Menu Utama (Bebas Diakses Tanpa Urutan) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 my-auto py-4">
+                    <!-- MENU 1: BELAJAR MATERI -->
+                    <button onclick="navigateTo('materi')" class="group text-left bg-white hover:bg-sage-50 rounded-3xl p-6 border-2 border-sage-200 hover:border-sage-500 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between cursor-pointer">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-16 h-16 rounded-2xl bg-sage-50 group-hover:scale-105 border border-sage-200 p-1.5 flex items-center justify-center transition-transform overflow-hidden shadow-xs">
+                                    <img src="https://i.imgur.com/ctaFLvm.png" alt="Ikon Belajar Materi" class="w-full h-full object-contain rounded-xl" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                                    <svg class="hidden w-8 h-8 text-sage-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                                </div>
+                                <span id="badge-card-materi" class="text-xs font-bold px-3 py-1 rounded-full bg-sage-100 text-sage-700">Siap Dibuka</span>
+                            </div>
+                            <h3 class="text-xl font-display font-bold text-sage-800 mb-2">BELAJAR MATERI</h3>
+                            <p class="text-sm text-sage-600 leading-relaxed">
+                                Pelajari materi melalui penjelasan singkat, ilustrasi siklus hidup, animasi, dan contoh pelestarian alam.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-sage-100 flex items-center justify-between text-sage-700 font-bold text-sm">
+                            <span>Buka Materi</span>
+                            <span class="group-hover:translate-x-1 transition-transform">→</span>
+                        </div>
+                    </button>
+
+                    <!-- MENU 2: BERMAIN GAMES -->
+                    <button onclick="navigateTo('games')" class="group text-left bg-white hover:bg-sun-100/40 rounded-3xl p-6 border-2 border-sage-200 hover:border-sun-500 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between cursor-pointer">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-16 h-16 rounded-2xl bg-sun-100/60 group-hover:scale-105 border border-sun-300 p-1.5 flex items-center justify-center transition-transform overflow-hidden shadow-xs">
+                                    <img src="https://i.imgur.com/FB2CYfn.png" alt="Ikon Bermain Games" class="w-full h-full object-contain rounded-xl" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                                    <svg class="hidden w-8 h-8 text-sage-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg>
+                                </div>
+                                <span id="badge-card-games" class="text-xs font-bold px-3 py-1 rounded-full bg-sun-100 text-sage-800">2 Topik Seru</span>
+                            </div>
+                            <h3 class="text-xl font-display font-bold text-sage-800 mb-2">BERMAIN GAMES</h3>
+                            <p class="text-sm text-sage-600 leading-relaxed">
+                                Selesaikan berbagai misi menyusun tahapan siklus hidup dan tantangan pelestarian alam!
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-sage-100 flex items-center justify-between text-sun-600 font-bold text-sm">
+                            <span>Mainkan Misi</span>
+                            <span class="group-hover:translate-x-1 transition-transform">→</span>
+                        </div>
+                    </button>
+
+                    <!-- MENU 3: EVALUASI -->
+                    <button onclick="navigateTo('evaluasi')" class="group text-left bg-white hover:bg-sage-50 rounded-3xl p-6 border-2 border-sage-200 hover:border-sage-600 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between cursor-pointer">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-16 h-16 rounded-2xl bg-sage-50 group-hover:scale-105 border border-sage-200 p-1.5 flex items-center justify-center transition-transform overflow-hidden shadow-xs">
+                                    <img src="https://i.imgur.com/4iouaYk.png" alt="Ikon Evaluasi" class="w-full h-full object-contain rounded-xl" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                                    <svg class="hidden w-8 h-8 text-sage-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                                </div>
+                                <span id="badge-card-eval" class="text-xs font-bold px-3 py-1 rounded-full bg-sage-100 text-sage-700">20 Soal</span>
+                            </div>
+                            <h3 class="text-xl font-display font-bold text-sage-800 mb-2">EVALUASI</h3>
+                            <p class="text-sm text-sage-600 leading-relaxed">
+                                Kerjakan 20 soal latihan bervariasi untuk mengukur pemahamanmu dan lihat nilai akhirmu secara langsung.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-sage-100 flex items-center justify-between text-sage-700 font-bold text-sm">
+                            <span>Mulai Evaluasi</span>
+                            <span class="group-hover:translate-x-1 transition-transform">→</span>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Tips Bawah Dashboard -->
+                <div class="text-center text-xs text-sage-600 bg-sage-100/80 py-2 px-4 rounded-xl">
+                    💡 <strong>Tips:</strong> Kamu bebas memilih menu mana saja terlebih dahulu. Klik ikon <strong>?</strong> di pojok kanan atas jika butuh bantuan.
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- 4. MENU BELAJAR MATERI (PILIHAN 2 TOPIK & SLIDE MATERI) -->
+            <!-- ========================================================= -->
+            <section id="view-materi" class="hidden flex-1 flex flex-col justify-between p-4 sm:p-7 bg-white/90">
+                <!-- Sub-tampilan 4A: Pilihan 2 Menu Materi -->
+                <div id="materi-menu-select" class="flex-1 flex flex-col justify-center max-w-4xl mx-auto w-full space-y-5 animate-pop">
+                    <div class="text-center space-y-1">
+                        <span class="text-xs font-bold uppercase tracking-wider bg-sage-100 text-sage-700 px-3 py-1 rounded-full">Pilih Topik Pembelajaran</span>
+                        <h2 class="text-2xl sm:text-3xl font-display font-bold text-sage-800">Materi Apa yang Ingin Kamu Pelajari?</h2>
+                        <p class="text-sm text-sage-600">Pilih salah satu topik di bawah ini untuk memulai belajar.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <!-- Menu Materi 1: Siklus Hidup Hewan -->
+                        <button onclick="openMateriTopic('hewan')" class="group text-left bg-sage-50 hover:bg-white rounded-3xl p-6 border-2 border-sage-200 hover:border-sage-600 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between cursor-pointer">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-16 h-16 rounded-2xl bg-sun-100/70 group-hover:scale-105 border border-sun-300 p-1.5 flex items-center justify-center shadow-xs transition overflow-hidden">
+                                        <img src="https://i.imgur.com/cUFwCH7.png" alt="Ikon Siklus Hidup Hewan" class="w-full h-full object-contain rounded-xl" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                                        <span class="hidden text-4xl">🦋</span>
+                                    </div>
+                                    <span id="badge-materi-hewan" class="text-xs font-bold px-3 py-1 rounded-full bg-sage-200 text-sage-800">Topik 1</span>
+                                </div>
+                                <h3 class="text-xl font-display font-bold text-sage-800 mb-2">1. Siklus Hidup Hewan</h3>
+                                <p class="text-sm text-sage-600 leading-relaxed">
+                                    Pelajari hewan tanpa metamorfosis, metamorfosis sempurna (kupu-kupu, katak), metamorfosis tidak sempurna (belalang), dan cara melestarikan hewan.
+                                </p>
+                            </div>
+                            <div class="mt-5 pt-3 border-t border-sage-200 flex items-center justify-between text-sage-700 font-bold text-sm">
+                                <span>Mulai Belajar Materi Hewan</span>
+                                <span class="group-hover:translate-x-1 transition-transform">→</span>
+                            </div>
+                        </button>
+
+                        <!-- Menu Materi 2: Siklus Hidup Tumbuhan -->
+                        <button onclick="openMateriTopic('tumbuhan')" class="group text-left bg-sage-50 hover:bg-white rounded-3xl p-6 border-2 border-sage-200 hover:border-sage-600 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between cursor-pointer">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-16 h-16 rounded-2xl bg-sage-100 group-hover:scale-105 border border-sage-300 p-1.5 flex items-center justify-center shadow-xs transition overflow-hidden">
+                                        <img src="https://i.imgur.com/CVLl32s.png" alt="Ikon Siklus Hidup Tumbuhan" class="w-full h-full object-contain rounded-xl" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                                        <span class="hidden text-4xl">🌻</span>
+                                    </div>
+                                    <span id="badge-materi-tumbuhan" class="text-xs font-bold px-3 py-1 rounded-full bg-sage-200 text-sage-800">Topik 2</span>
+                                </div>
+                                <h3 class="text-xl font-display font-bold text-sage-800 mb-2">2. Siklus Hidup Tumbuhan</h3>
+                                <p class="text-sm text-sage-600 leading-relaxed">
+                                    Pelajari pertumbuhan tumbuhan berbiji mulai dari biji, kecambah, tumbuhan muda, berbunga, berbuah, hingga cara merawat &amp; melestarikan tumbuhan.
+                                </p>
+                            </div>
+                            <div class="mt-5 pt-3 border-t border-sage-200 flex items-center justify-between text-sage-700 font-bold text-sm">
+                                <span>Mulai Belajar Materi Tumbuhan</span>
+                                <span class="group-hover:translate-x-1 transition-transform">→</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="text-center pt-2">
+                        <button onclick="goHome()" class="px-5 py-2.5 rounded-xl bg-white border border-sage-300 hover:bg-sage-100 text-sage-700 font-semibold text-sm cursor-pointer">
+                            ← Kembali ke Dashboard Utama
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sub-tampilan 4B: Isi Slide Materi Terpilih -->
+                <div id="materi-slide-view" class="hidden flex-1 flex flex-col justify-between">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-sage-200 pb-3">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="backToMateriMenu()" class="text-xs font-bold bg-sun-200 hover:bg-sun-300 text-sage-900 px-2.5 py-0.5 rounded-lg cursor-pointer">
+                                    ☰ Pilih Topik Materi
+                                </button>
+                                <span id="materi-category-label" class="text-xs font-bold uppercase tracking-wider text-sage-500">Topik Materi</span>
+                            </div>
+                            <h2 id="materi-topic-title" class="text-xl sm:text-2xl font-display font-bold text-sage-800 mt-1">Judul Topik</h2>
+                        </div>
+                        <div id="materi-step-pills" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+
+                    <div id="materi-content-area" class="flex-1 my-4 flex items-center justify-center overflow-y-auto">
+                        <!-- Diisi secara dinamis via JS -->
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-sage-200">
+                        <button id="btn-materi-prev" onclick="changeMateriSlide(-1)" class="px-4 py-2.5 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 font-bold text-sm flex items-center gap-2 transition cursor-pointer disabled:opacity-40">
+                            <span>← Sebelumnya</span>
+                        </button>
+
+                        <button onclick="backToMateriMenu()" class="px-4 py-2.5 rounded-xl bg-sage-50 border border-sage-300 hover:bg-sage-100 text-sage-700 font-semibold text-sm cursor-pointer">
+                            Pilih Topik Lain
+                        </button>
+
+                        <button id="btn-materi-next" onclick="changeMateriSlide(1)" class="px-5 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-bold text-sm flex items-center gap-2 shadow transition cursor-pointer">
+                            <span>Berikutnya →</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- 5. MENU BERMAIN GAMES (PILIHAN 2 KATEGORI MISI) -->
+            <!-- ========================================================= -->
+            <section id="view-games" class="hidden flex-1 flex flex-col justify-between p-4 sm:p-7 bg-white/40">
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-white/95 p-3.5 rounded-2xl border border-sage-200 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <span id="game-category-badge" class="bg-sun-400 text-sage-900 font-display font-bold px-3 py-1 rounded-xl text-sm">
+                            🎮 Misi Penjaga Alam
+                        </span>
+                        <div id="game-mission-tracker" class="flex items-center gap-1.5"></div>
+                    </div>
+
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <button id="btn-change-game-menu" onclick="backToGameMenu()" class="hidden px-3 py-1.5 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 text-xs sm:text-sm font-bold cursor-pointer">
+                            ☰ Ganti Topik Game
+                        </button>
+                        <button onclick="openModal('modal-game-hint')" class="px-3 py-1.5 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 text-xs sm:text-sm font-bold cursor-pointer">
+                            💡 Petunjuk Misi
+                        </button>
+                        <div class="bg-sage-700 text-white px-4 py-1.5 rounded-xl font-display font-bold text-sm sm:text-base flex items-center gap-1.5">
+                            <span class="text-sun-300">★</span>
+                            <span>Skor: <span id="game-score-display">0</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="game-stage" class="flex-1 my-4 bg-white/92 backdrop-blur-xs rounded-3xl border-2 border-sage-200 p-4 sm:p-6 flex flex-col justify-center items-center relative overflow-y-auto shadow-inner">
+                    <!-- Dirender dinamis oleh Game Engine -->
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <button onclick="goHome()" class="px-4 py-2.5 rounded-xl bg-white border border-sage-300 hover:bg-sage-100 text-sage-700 font-semibold text-sm cursor-pointer">
+                        ← Kembali ke Dashboard
+                    </button>
+                    <div id="game-feedback-banner" class="hidden flex-1 mx-2 px-4 py-2 rounded-xl text-sm font-bold text-center animate-pop"></div>
+                    <button onclick="restartCurrentGameTopic()" class="px-4 py-2.5 rounded-xl bg-sun-400 hover:bg-sun-300 text-sage-900 font-bold text-sm cursor-pointer">
+                        ↻ Ulangi Permainan
+                    </button>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- 6. MENU EVALUASI (20 SOAL INTERAKTIF) -->
+            <!-- ========================================================= -->
+            <section id="view-evaluasi" class="hidden flex-1 flex flex-col justify-between p-4 sm:p-7 bg-white/92">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sage-200 pb-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase text-sage-500">Evaluasi Pemahaman IPAS</span>
+                        <h2 class="text-lg sm:text-xl font-display font-bold text-sage-800">
+                            Soal <span id="eval-current-num" class="text-sage-600">1</span> dari 20
+                        </h2>
+                    </div>
+
+                    <div id="eval-number-pills" class="flex flex-wrap gap-1 max-w-full sm:max-w-lg justify-end"></div>
+                </div>
+
+                <div id="eval-question-container" class="flex-1 my-4 flex flex-col justify-center max-w-3xl mx-auto w-full overflow-y-auto px-1"></div>
+
+                <div class="flex items-center justify-between gap-2 pt-3 border-t border-sage-200">
+                    <button id="btn-eval-prev" onclick="changeEvalQuestion(-1)" class="px-4 py-2.5 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 font-bold text-sm cursor-pointer disabled:opacity-40">
+                        ← Sebelumnya
+                    </button>
+
+                    <span id="eval-answered-count" class="text-xs sm:text-sm font-semibold text-sage-600">
+                        Terjawab: 0 / 20
+                    </span>
+
+                    <div class="flex gap-2">
+                        <button id="btn-eval-next" onclick="changeEvalQuestion(1)" class="px-5 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-bold text-sm cursor-pointer">
+                            Berikutnya →
+                        </button>
+                        <button id="btn-eval-submit" onclick="finishEvaluation()" class="hidden px-5 py-2.5 rounded-xl bg-sun-400 hover:bg-sun-500 text-sage-900 font-display font-bold text-sm shadow cursor-pointer">
+                            Kumpulkan Jawaban ✔
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- 7. HALAMAN HASIL EVALUASI -->
+            <!-- ========================================================= -->
+            <section id="view-result" class="hidden flex-1 flex flex-col p-4 sm:p-7 bg-white/60 overflow-y-auto">
+                <div class="max-w-4xl mx-auto w-full space-y-5">
+                    <div class="bg-white rounded-3xl p-6 border-2 border-sage-200 shadow-md grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                        <div class="md:col-span-4 flex flex-col items-center justify-center bg-gradient-to-br from-sage-600 to-sage-800 text-white rounded-2xl p-5 text-center">
+                            <span class="text-xs uppercase tracking-wider text-sun-300 font-bold">Nilai Akhir</span>
+                            <div id="res-score" class="text-5xl sm:text-6xl font-display font-bold my-1 text-sun-300">100</div>
+                            <span id="res-percent" class="text-xs bg-white/15 px-3 py-1 rounded-full">Ketuntasan: 100%</span>
+                        </div>
+
+                        <div class="md:col-span-8 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sage-100 pb-2">
+                                <div>
+                                    <h3 id="res-student-name" class="text-xl font-display font-bold text-sage-800">Nama Murid</h3>
+                                    <p id="res-student-class" class="text-xs font-semibold text-sage-500">Kelas 3A • IPAS</p>
+                                </div>
+                                <div class="flex gap-2 text-xs font-bold">
+                                    <span class="bg-green-100 text-green-800 px-3 py-1.5 rounded-xl">✔ Benar: <span id="res-correct">0</span></span>
+                                    <span class="bg-red-100 text-red-800 px-3 py-1.5 rounded-xl">✘ Salah: <span id="res-wrong">0</span></span>
+                                </div>
+                            </div>
+
+                            <div id="res-feedback-box" class="bg-sun-100/70 border border-sun-300 rounded-2xl p-3.5 text-sm text-sage-900 font-medium">
+                                Umpan balik hasil belajar.
+                            </div>
+
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <button onclick="retryEvaluation()" class="px-4 py-2 rounded-xl bg-sun-400 hover:bg-sun-300 text-sage-900 font-bold text-sm cursor-pointer">
+                                    ↻ Ulangi Evaluasi
+                                </button>
+                                <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-bold text-sm cursor-pointer">
+                                    🏠 Kembali ke Dashboard
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pembahasan Jawaban Lengkap -->
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-sage-200 shadow-sm">
+                        <h4 class="text-lg font-display font-bold text-sage-800 mb-3">📋 Pembahasan Jawaban</h4>
+                        <div id="res-review-list" class="space-y-3 max-h-64 overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- 8. POP-UP PETUNJUK PENGGUNAAN (HELP) -->
+        <!-- ========================================================= -->
+        <div id="modal-help" class="hidden fixed inset-0 bg-sage-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 border-4 border-sun-400 shadow-2xl animate-pop">
+                <div class="flex items-center justify-between border-b border-sage-100 pb-3 mb-4">
+                    <h3 class="text-xl font-display font-bold text-sage-800 flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-xl bg-sun-400 text-sage-900 flex items-center justify-center text-base">?</span>
+                        Petunjuk Penggunaan Media
+                    </h3>
+                    <button onclick="closeModal('modal-help')" class="w-8 h-8 rounded-full bg-sage-100 hover:bg-red-100 text-sage-700 hover:text-red-600 font-bold cursor-pointer">✕</button>
+                </div>
+                <div class="space-y-3 text-sm text-sage-700 leading-relaxed">
+                    <div class="bg-sage-50 p-3 rounded-2xl border border-sage-200">
+                        <strong class="text-sage-900">1. Identitas Murid:</strong> Ketikkan nama lengkap dan kelasmu pada halaman awal sebelum masuk ke dashboard utama.
+                    </div>
+                    <div class="bg-sage-50 p-3 rounded-2xl border border-sage-200">
+                        <strong class="text-sage-900">2. Memilih Menu:</strong> Kamu bebas memilih menu <strong>Belajar Materi</strong>, <strong>Bermain Games</strong>, atau <strong>Evaluasi</strong> secara tidak berurutan melalui Dashboard.
+                    </div>
+                    <div class="bg-sage-50 p-3 rounded-2xl border border-sage-200">
+                        <strong class="text-sage-900">3. Bermain Games:</strong> Ketuk kartu tahapan siklus hidup di bagian bawah, lalu ketuk kotak urutan nomor yang sesuai untuk menyelesaikan misi.
+                    </div>
+                    <div class="bg-sage-50 p-3 rounded-2xl border border-sage-200">
+                        <strong class="text-sage-900">4. Evaluasi:</strong> Kerjakan 20 soal latihan, gunakan nomor soal di bagian atas untuk berpindah soal, lalu klik <strong>Kumpulkan Jawaban</strong>.
+                    </div>
+                    <div class="bg-sage-50 p-3 rounded-2xl border border-sage-200">
+                        <strong class="text-sage-900">5. Navigasi Global:</strong> Gunakan tombol <strong>Home</strong> (ke dashboard), <strong>Kembali</strong>, <strong>Ulangi</strong>, <strong>Suara</strong>, <strong>?</strong> (Bantuan), dan <strong>i</strong> (Info Pengembang) kapan saja.
+                    </div>
+                </div>
+                <button onclick="closeModal('modal-help')" class="mt-5 w-full py-2.5 bg-sage-600 hover:bg-sage-700 text-white font-bold rounded-xl cursor-pointer">Saya Mengerti</button>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- 9. POP-UP INFORMASI PENGEMBANG (INFO) -->
+        <!-- ========================================================= -->
+        <div id="modal-info" class="hidden fixed inset-0 bg-sage-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 border-4 border-sage-500 shadow-2xl animate-pop">
+                <div class="flex items-center justify-between border-b border-sage-100 pb-3 mb-4">
+                    <h3 class="text-xl font-display font-bold text-sage-800 flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-xl bg-sage-600 text-white flex items-center justify-center text-base">i</span>
+                        Informasi Pengembang
+                    </h3>
+                    <button onclick="closeModal('modal-info')" class="w-8 h-8 rounded-full bg-sage-100 hover:bg-red-100 text-sage-700 hover:text-red-600 font-bold cursor-pointer">✕</button>
+                </div>
+                <div class="space-y-2.5 text-sm text-sage-700 bg-sage-50 p-4 rounded-2xl border border-sage-200">
+                    <p><strong class="text-sage-900">Judul Media:</strong> Petualangan Siklus Hidup Hewan dan Tumbuhan</p>
+                    <p><strong class="text-sage-900">Mata Pelajaran:</strong> Ilmu Pengetahuan Alam dan Sosial (IPAS)</p>
+                    <p><strong class="text-sage-900">Sasaran Kelas:</strong> Kelas 3 Sekolah Dasar (Fase B)</p>
+                    <p><strong class="text-sage-900">Tujuan Pembelajaran:</strong> Murid dapat menganalisis siklus hidup hewan dan tumbuhan serta upaya melestarikannya.</p>
+                    <hr class="border-sage-200 my-2">
+                    <p><strong class="text-sage-900">Pengembang:</strong> Desi Putrianasari, M.Pd.</p>
+                    <p><strong class="text-sage-900">Instansi:</strong> SD Negeri 1 Krandegan</p>
+                    <p><strong class="text-sage-900">Tahun Pembuatan:</strong> 2026</p>
+                </div>
+                <button onclick="closeModal('modal-info')" class="mt-5 w-full py-2.5 bg-sage-600 hover:bg-sage-700 text-white font-bold rounded-xl cursor-pointer">Tutup</button>
+            </div>
+        </div>
+
+        <!-- MODAL PETUNJUK GAME -->
+        <div id="modal-game-hint" class="hidden fixed inset-0 bg-sage-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl max-w-md w-full p-6 border-4 border-sun-400 shadow-2xl animate-pop">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-lg font-display font-bold text-sage-800">💡 Cara Bermain Misi</h3>
+                    <button onclick="closeModal('modal-game-hint')" class="w-8 h-8 rounded-full bg-sage-100 text-sage-700 font-bold cursor-pointer">✕</button>
+                </div>
+                <p id="game-hint-text" class="text-sm text-sage-700 leading-relaxed mb-4">
+                    Baca instruksi pada layar permainan. Ketuk kartu jawaban yang tersedia, lalu ketuk kotak urutan atau kategori yang sesuai!
+                </p>
+                <button onclick="closeModal('modal-game-hint')" class="w-full py-2.5 bg-sun-400 text-sage-900 font-bold rounded-xl cursor-pointer">Lanjutkan Misi</button>
+            </div>
+        </div>
+
+        <!-- MODAL KONFIRMASI EVALUASI BELUM LENGKAP -->
+        <div id="modal-eval-warn" class="hidden fixed inset-0 bg-sage-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl max-w-md w-full p-6 border-4 border-sun-400 shadow-2xl animate-pop text-center">
+                <div class="text-4xl mb-2">📝</div>
+                <h3 class="text-xl font-display font-bold text-sage-800 mb-2">Masih Ada Soal Kosong</h3>
+                <p id="eval-warn-text" class="text-sm text-sage-600 mb-5">Beberapa soal belum kamu jawab. Apakah kamu yakin ingin mengumpulkan sekarang?</p>
+                <div class="flex gap-3">
+                    <button onclick="closeModal('modal-eval-warn')" class="flex-1 py-2.5 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 font-bold text-sm cursor-pointer">Cek Lagi</button>
+                    <button onclick="confirmFinishEvaluation()" class="flex-1 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-bold text-sm cursor-pointer">Ya, Kumpulkan</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- SCRIPT LOGIKA INTERAKTIF, SOUND, MATERI, GAMES & EVALUASI -->
+    <!-- ========================================================= -->
+    <script>
+        /* ---------------------------------------------------------
+           1. SISTEM AUDIO EDUKATIF (TONE.JS)
+        --------------------------------------------------------- */
+        let soundEnabled = true;
+        let synth = null;
+
+        function initAudio() {
+            if (!synth && typeof Tone !== 'undefined') {
+                synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                synth.volume.value = -10;
+            }
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!synth) return;
+                if (Tone.context.state !== 'running') Tone.start();
+                const now = Tone.now();
+                if (type === 'click') {
+                    synth.triggerAttackRelease("C5", "32n", now);
+                } else if (type === 'correct') {
+                    synth.triggerAttackRelease(["C5", "E5", "G5"], "16n", now);
+                } else if (type === 'wrong') {
+                    synth.triggerAttackRelease(["E4", "Eb4"], "16n", now);
+                } else if (type === 'win') {
+                    synth.triggerAttackRelease("C5", "16n", now);
+                    synth.triggerAttackRelease("E5", "16n", now + 0.1);
+                    synth.triggerAttackRelease("G5", "16n", now + 0.2);
+                    synth.triggerAttackRelease("C6", "8n", now + 0.3);
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('icon-sound-on').classList.toggle('hidden', !soundEnabled);
+            document.getElementById('icon-sound-off').classList.toggle('hidden', soundEnabled);
+            if (soundEnabled) playSound('click');
+        }
+
+        /* ---------------------------------------------------------
+           2. STATE APLIKASI & PENYIMPANAN LOKAL (LOCALSTORAGE)
+        --------------------------------------------------------- */
+        const STORAGE_KEY = 'ipas_kelas3_siklus_hidup_v1';
+
+        let appState = {
+            studentName: '',
+            studentClass: '',
+            currentView: 'welcome',
+            historyStack: [],
+            progress: {
+                materiOpened: false,
+                materiHewanOpened: false,
+                materiTumbuhanOpened: false,
+                activeMateriTopic: null,
+                materiSlide: 0,
+                gamesPlayed: false,
+                gameHighScore: 0,
+                gameScoreHewan: 0,
+                gameScoreTumbuhan: 0,
+                evalDone: false,
+                evalScore: null
+            }
+        };
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    appState = {
+                        ...appState,
+                        ...parsed,
+                        progress: { ...appState.progress, ...(parsed.progress || {}) }
+                    };
+                }
+            } catch (e) {}
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {}
+        }
+
+        /* ---------------------------------------------------------
+           3. NAVIGASI GLOBAL ANTAR HALAMAN
+        --------------------------------------------------------- */
+        const views = ['welcome', 'identity', 'dashboard', 'materi', 'games', 'evaluasi', 'result'];
+
+        function showView(viewName, recordHistory = true) {
+            if (recordHistory && appState.currentView && appState.currentView !== viewName) {
+                appState.historyStack.push(appState.currentView);
+            }
+            appState.currentView = viewName;
+
+            views.forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                if (el) el.classList.add('hidden');
+            });
+
+            const target = document.getElementById(`view-${viewName}`);
+            if (target) {
+                target.classList.remove('hidden');
+                target.classList.add('animate-pop');
+            }
+
+            const navbar = document.getElementById('global-navbar');
+            const badge = document.getElementById('nav-student-badge');
+            const btnRestart = document.getElementById('btn-global-restart');
+            const btnBack = document.getElementById('btn-global-back');
+
+            if (viewName === 'welcome') {
+                navbar.classList.add('hidden');
+            } else {
+                navbar.classList.remove('hidden');
+                if (appState.studentName) {
+                    badge.classList.remove('hidden');
+                    document.getElementById('nav-student-name').textContent = appState.studentName;
+                    document.getElementById('nav-student-class').textContent = appState.studentClass;
+                } else {
+                    badge.classList.add('hidden');
+                }
+            }
+
+            if (['materi', 'games', 'evaluasi'].includes(viewName)) {
+                btnRestart.classList.remove('hidden');
+            } else {
+                btnRestart.classList.add('hidden');
+            }
+
+            btnBack.disabled = (appState.historyStack.length === 0);
+            btnBack.classList.toggle('opacity-50', appState.historyStack.length === 0);
+
+            updateDashboardUI();
+            saveState();
+        }
+
+        function startFromWelcome() {
+            playSound('click');
+            if (appState.studentName && appState.studentClass) {
+                showView('dashboard');
+            } else {
+                showView('identity');
+            }
+        }
+
+        function submitIdentity(e) {
+            e.preventDefault();
+            const nameVal = document.getElementById('input-name').value.trim();
+            const classVal = document.getElementById('input-class').value.trim();
+            const errBox = document.getElementById('identity-error');
+
+            if (!nameVal || !classVal) {
+                playSound('wrong');
+                errBox.classList.remove('hidden');
+                return;
+            }
+            errBox.classList.add('hidden');
+            playSound('correct');
+            appState.studentName = nameVal;
+            appState.studentClass = classVal;
+            appState.historyStack = [];
+            showView('dashboard', false);
+        }
+
+        function goHome() {
+            playSound('click');
+            if (!appState.studentName) {
+                showView('identity');
+                return;
+            }
+            showView('dashboard');
+        }
+
+        function goBack() {
+            playSound('click');
+            if (appState.historyStack.length > 0) {
+                const prev = appState.historyStack.pop();
+                showView(prev, false);
+            }
+        }
+
+        function navigateTo(menu) {
+            playSound('click');
+            if (menu === 'materi') {
+                appState.progress.materiOpened = true;
+                showView('materi');
+                backToMateriMenu();
+            } else if (menu === 'games') {
+                appState.progress.gamesPlayed = true;
+                showView('games');
+                initGames(true);
+            } else if (menu === 'evaluasi') {
+                showView('evaluasi');
+                initEvaluation();
+            }
+            saveState();
+        }
+
+        function restartCurrentActivity() {
+            playSound('click');
+            if (appState.currentView === 'materi') {
+                if (appState.progress.activeMateriTopic) {
+                    appState.progress.materiSlide = 0;
+                    renderMateriSlide();
+                } else {
+                    backToMateriMenu();
+                }
+            } else if (appState.currentView === 'games') {
+                restartCurrentGameTopic();
+            } else if (appState.currentView === 'evaluasi') {
+                retryEvaluation();
+            }
+        }
+
+        function openModal(id) {
+            playSound('click');
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            playSound('click');
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function updateDashboardUI() {
+            if (appState.studentName) {
+                document.getElementById('dash-student-name').textContent = appState.studentName;
+            }
+            const p = appState.progress;
+            const topikCount = (p.materiHewanOpened ? 1 : 0) + (p.materiTumbuhanOpened ? 1 : 0);
+            if (topikCount > 0 || p.materiOpened) {
+                document.getElementById('prog-dot-materi').className = 'w-3 h-3 rounded-full bg-sun-400';
+                document.getElementById('prog-text-materi').textContent = `Materi: ${topikCount}/2 Topik dipelajari ✔`;
+                document.getElementById('badge-card-materi').textContent = `${topikCount}/2 Topik Dibuka`;
+            }
+            if (p.gamesPlayed) {
+                const bestGame = Math.max(p.gameHighScore || 0, p.gameScoreHewan || 0, p.gameScoreTumbuhan || 0);
+                document.getElementById('prog-dot-games').className = 'w-3 h-3 rounded-full bg-sun-400';
+                document.getElementById('prog-text-games').textContent = `Games: Dimainkan (Skor Tertinggi: ${bestGame})`;
+                document.getElementById('badge-card-games').textContent = `Skor: ${bestGame}`;
+            }
+            if (p.evalDone) {
+                document.getElementById('prog-dot-eval').className = 'w-3 h-3 rounded-full bg-sun-400';
+                document.getElementById('prog-text-eval').textContent = `Evaluasi: Selesai (Nilai: ${p.evalScore})`;
+                document.getElementById('badge-card-eval').textContent = `Nilai: ${p.evalScore}`;
+            }
+        }
+
+        /* ---------------------------------------------------------
+           4. DATA & LOGIKA MENU BELAJAR MATERI (2 TOPIK: HEWAN & TUMBUHAN)
+        --------------------------------------------------------- */
+        const materiByTopic = {
+            hewan: {
+                label: "Topik 1: Siklus Hidup Hewan",
+                slides: [
+                    {
+                        tab: "1. Pengertian",
+                        title: "Apa Itu Siklus Hidup Hewan?",
+                        html: `
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center max-w-4xl w-full">
+                                <div class="bg-sage-50 p-6 rounded-3xl border-2 border-sage-200 flex flex-col items-center text-center">
+                                    <div class="text-5xl sm:text-6xl mb-3">🥚 ➔ 🐥 ➔ 🐔</div>
+                                    <span class="text-xs font-bold bg-sage-200 text-sage-800 px-3 py-1 rounded-full">Tumbuh &amp; Berkembang</span>
+                                    <p class="text-xs text-sage-600 mt-2">Setiap hewan mengalami tahapan pertumbuhan sejak menetas atau dilahirkan hingga dewasa.</p>
+                                </div>
+                                <div class="space-y-3">
+                                    <h3 class="text-xl font-display font-bold text-sage-800">Perjalanan Hidup Hewan</h3>
+                                    <p class="text-sage-700 text-sm sm:text-base leading-relaxed">
+                                        <strong>Siklus hidup hewan</strong> adalah rangkaian tahapan perubahan bentuk dan ukuran yang dialami hewan sejak lahir atau menetas sampai dewasa dan menghasilkan keturunan.
+                                    </p>
+                                    <div class="bg-sun-100/80 border-l-4 border-sun-500 p-3.5 rounded-r-2xl text-sm text-sage-900">
+                                        <strong>🤔 Pertanyaan Pemantik:</strong><br>
+                                        Pernahkah kamu melihat anak kucing dan ulat? Mengapa anak kucing mirip induknya, sedangkan ulat sangat berbeda dengan kupu-kupu?
+                                    </div>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        tab: "2. Tanpa Metamorfosis",
+                        title: "Siklus Hidup Hewan Tanpa Metamorfosis",
+                        html: `
+                            <div class="max-w-4xl w-full space-y-4">
+                                <p class="text-sage-700 text-sm sm:text-base">
+                                    Hewan <strong>tanpa metamorfosis</strong> tidak mengalami perubahan bentuk tubuh yang jauh berbeda. Saat lahir atau menetas, bentuknya sudah mirip dengan induknya, hanya ukurannya saja yang lebih kecil.
+                                </p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div class="bg-sage-50 p-5 rounded-3xl border border-sage-200">
+                                        <h4 class="font-display font-bold text-sage-800 mb-2">🐔 Siklus Hidup Ayam</h4>
+                                        <div class="flex items-center justify-around bg-white p-3 rounded-2xl text-center text-xs font-bold text-sage-800 shadow-xs">
+                                            <div><span class="text-3xl block mb-1">🥚</span>Telur</div>
+                                            <span class="text-sage-400 text-lg">➔</span>
+                                            <div><span class="text-3xl block mb-1">🐥</span>Anak Ayam</div>
+                                            <span class="text-sage-400 text-lg">➔</span>
+                                            <div><span class="text-3xl block mb-1">🐔</span>Ayam Dewasa</div>
+                                        </div>
+                                        <p class="text-xs text-sage-600 mt-2">Ayam berkembang biak dengan cara bertelur (ovipar).</p>
+                                    </div>
+                                    <div class="bg-sage-50 p-5 rounded-3xl border border-sage-200">
+                                        <h4 class="font-display font-bold text-sage-800 mb-2">🐱 Siklus Hidup Kucing</h4>
+                                        <div class="flex items-center justify-around bg-white p-3 rounded-2xl text-center text-xs font-bold text-sage-800 shadow-xs">
+                                            <div><span class="text-3xl block mb-1">🍼</span>Anak Kucing</div>
+                                            <span class="text-sage-400 text-lg">➔</span>
+                                            <div><span class="text-3xl block mb-1">🐈</span>Kucing Muda</div>
+                                            <span class="text-sage-400 text-lg">➔</span>
+                                            <div><span class="text-3xl block mb-1">🐱</span>Kucing Dewasa</div>
+                                        </div>
+                                        <p class="text-xs text-sage-600 mt-2">Kucing berkembang biak dengan cara melahirkan (vivipar).</p>
+                                    </div>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        tab: "3. Metamorfosis Sempurna",
+                        title: "Metamorfosis Sempurna (4 Tahapan Berbeda)",
+                        html: `
+                            <div class="max-w-4xl w-full space-y-4">
+                                <p class="text-sage-700 text-sm sm:text-base">
+                                    <strong>Metamorfosis sempurna</strong> adalah perubahan bentuk hewan yang sangat berbeda di setiap tahapannya. Cirinya melewati fase <strong>pupa (kepompong)</strong>. Contohnya: <strong>Kupu-kupu, Katak, dan Nyamuk</strong>.
+                                </p>
+                                <div class="bg-gradient-to-r from-sage-100 via-sun-100/60 to-sage-100 p-5 rounded-3xl border-2 border-sage-300">
+                                    <h4 class="font-display font-bold text-center text-sage-800 mb-3">🦋 Tahapan Siklus Hidup Kupu-Kupu</h4>
+                                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                                        <div class="bg-white p-3 rounded-2xl shadow-xs">
+                                            <span class="text-3xl block mb-1">⚪</span>
+                                            <span class="font-bold text-sage-800 text-sm block">1. Telur</span>
+                                            <span class="text-xs text-sage-500">Menempel di daun</span>
+                                        </div>
+                                        <div class="bg-white p-3 rounded-2xl shadow-xs">
+                                            <span class="text-3xl block mb-1">🐛</span>
+                                            <span class="font-bold text-sage-800 text-sm block">2. Larva (Ulat)</span>
+                                            <span class="text-xs text-sage-500">Aktif makan daun</span>
+                                        </div>
+                                        <div class="bg-white p-3 rounded-2xl shadow-xs border-2 border-sun-400">
+                                            <span class="text-3xl block mb-1">🤎</span>
+                                            <span class="font-bold text-sage-800 text-sm block">3. Pupa (Kepompong)</span>
+                                            <span class="text-xs text-sage-500">Berpuasa &amp; berubah</span>
+                                        </div>
+                                        <div class="bg-white p-3 rounded-2xl shadow-xs">
+                                            <span class="text-3xl block mb-1">🦋</span>
+                                            <span class="font-bold text-sage-800 text-sm block">4. Imago (Dewasa)</span>
+                                            <span class="text-xs text-sage-500">Membantu penyerbukan</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        tab: "4. Metamorfosis Tidak Sempurna",
+                        title: "Metamorfosis Tidak Sempurna (Tanpa Kepompong)",
+                        html: `
+                            <div class="max-w-4xl w-full space-y-4">
+                                <p class="text-sage-700 text-sm sm:text-base">
+                                    <strong>Metamorfosis tidak sempurna</strong> hanya melewati <strong>3 tahapan</strong>: <strong>Telur ➔ Nimfa (hewan muda) ➔ Imago (dewasa)</strong>. Tidak ada fase kepompong! Contohnya: <strong>Belalang, Kecoak, dan Capung</strong>.
+                                </p>
+                                <div class="bg-sage-50 p-5 rounded-3xl border border-sage-200">
+                                    <h4 class="font-display font-bold text-center text-sage-800 mb-3">🦗 Siklus Hidup Belalang</h4>
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+                                        <div class="bg-white p-4 rounded-2xl shadow-xs">
+                                            <span class="text-4xl block mb-1">🥚</span>
+                                            <span class="font-bold text-sage-800 text-sm block">1. Telur</span>
+                                            <span class="text-xs text-sage-600">Diletakkan di tanah/daun</span>
+                                        </div>
+                                        <div class="bg-white p-4 rounded-2xl shadow-xs border-2 border-sage-400">
+                                            <span class="text-4xl block mb-1">🐜</span>
+                                            <span class="font-bold text-sage-800 text-sm block">2. Nimfa</span>
+                                            <span class="text-xs text-sage-600">Mirip induk tapi belum bersayap</span>
+                                        </div>
+                                        <div class="bg-white p-4 rounded-2xl shadow-xs">
+                                            <span class="text-4xl block mb-1">🦗</span>
+                                            <span class="font-bold text-sage-800 text-sm block">3. Imago (Dewasa)</span>
+                                            <span class="text-xs text-sage-600">Sudah memiliki sayap lengkap</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        tab: "5. Pelestarian Hewan",
+                        title: "Upaya Melestarikan Hewan di Sekitar Kita",
+                        html: `
+                            <div class="max-w-4xl w-full space-y-4">
+                                <p class="text-sage-700 text-sm sm:text-base">
+                                    Jika salah satu tahapan siklus hidup hewan terganggu, jumlah hewan bisa berkurang dan menjadi <strong>langka atau punah</strong>.
+                                </p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                                    <div class="bg-sage-50 p-4 rounded-2xl border border-sage-200 space-y-1.5">
+                                        <h4 class="font-display font-bold text-sage-800">🛡️ Cara Melestarikan Hewan:</h4>
+                                        <p>✅ Tidak menangkap kupu-kupu, burung, atau hewan liar sembarangan.</p>
+                                        <p>✅ Tidak merusak kepompong atau sarang burung di pohon.</p>
+                                        <p>✅ Menjaga kebersihan sungai agar telur dan berudu katak dapat hidup.</p>
+                                        <p>✅ Melindungi hewan langka di suaka margasatwa.</p>
+                                    </div>
+                                    <div class="bg-sun-100/70 p-4 rounded-2xl border border-sun-300 flex flex-col justify-center">
+                                        <div>
+                                            <h4 class="font-display font-bold text-sage-900 mb-1">📌 Rangkuman Materi Hewan</h4>
+                                            <p class="text-xs text-sage-800 leading-relaxed">
+                                                1. Tanpa metamorfosis: bentuk anak mirip induk (ayam, kucing).<br>
+                                                2. Metamorfosis sempurna: Telur - Larva - Pupa - Imago (kupu-kupu).<br>
+                                                3. Metamorfosis tidak sempurna: Telur - Nimfa - Imago (belalang).
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        tab: "6. Video Pembelajaran",
+                        title: "Video Penguatan: Siklus Hidup Hewan",
+                        html: `
+                            <div class="max-w-3xl w-full space-y-3 mx-auto">
+                                <p class="text-sage-700 text-xs sm:text-sm text-center">
+                                    Simak video pembelajaran berikut untuk melihat secara nyata tahapan pertumbuhan dan metamorfosis hewan!
+                                </p>
+                                <div class="w-full aspect-video rounded-3xl overflow-hidden border-4 border-sage-200 shadow-lg bg-sage-900">
+                                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/97ImMbmfsk8?si=oecaOFS0Pa7tLV-W" title="Video Pembelajaran Siklus Hidup Hewan" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                                </div>
+                                <div class="bg-sun-100/70 p-3 rounded-2xl border border-sun-300 text-xs text-sage-800 text-center">
+                                    🎉 Hebat! Kamu sudah menyelesaikan seluruh materi Siklus Hidup Hewan.
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            tumbuhan: {
+                label: "Topik 2: Siklus Hidup Tumbuhan",
+                slides: [
+                    {
+                        tab: "1. Awal Pertumbuhan",
+                        title: "Bagaimana Tumbuhan Memulai Hidupnya?",
+                        html: `
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center max-w-4xl w-full">
+                                <div class="bg-sage-50 p-6 rounded-3xl border-2 border-sage-200 flex flex-col items-center text-center">
+                                    <div class="text-5xl sm:text-6xl mb-3">🫘 ➔ 🌱 ➔ 🌿</div>
+                                    <span class="text-xs font-bold bg-sage-200 text-sage-800 px-3 py-1 rounded-full">Dari Biji Menjadi Tanaman</span>
+                                    <p class="text-xs text-sage-600 mt-2">Tumbuhan mengalami pertumbuhan dari biji kecil hingga menjadi pohon besar yang berbunga dan berbuah.</p>
+                                </div>
+                                <div class="space-y-3">
+                                    <h3 class="text-xl font-display font-bold text-sage-800">Siklus Hidup Tumbuhan Berbiji</h3>
+                                    <p class="text-sage-700 text-sm sm:text-base leading-relaxed">
+                                        Sebagian besar tumbuhan di sekitar kita—seperti <strong>kacang hijau, mangga, jagung, dan bunga matahari</strong>—memulai siklus hidupnya dari <strong>biji</strong>.
+                                    </p>
+                                    <div class="bg-sun-100/80 border-l-4 border-sun-500 p-3.5 rounded-r-2xl text-sm text-sage-900">
+                                        <strong>🤔 Pertanyaan Pemantik:</strong><br>
+                                        Apa yang terjadi jika biji kacang hijau diletakkan di kapas basah dan terkena sinar matahari selama beberapa hari?
+                                    </div>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        tab: "2. Tahapan Tumbuhan",
+                        title: "5 Tahapan Siklus Hidup Tumbuhan Berbiji",
+                        html: `
+                            <div class="max-w-4xl w-full space-y-4">
+                                <p class="text-sage-700 text-sm sm:text-base">
+                                    Perhatikan urutan pertumbuhan tumbuhan berbiji dari awal ditanam hingga menghasilkan biji baru:
+                                </p>
+                                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center bg-sage-50 p-4 rounded-3xl border border-sage-200">
+                                    <div class="bg-white p-3 rounded-2xl shadow-xs">
+                                        <span class="text-3xl block mb-1">🫘</span>
+                                        <span class="font-bold text-xs text-sage-800 block">1. Biji</span>
+                                        <span class="text-[11px] text-sage-500">Calon tumbuhan baru</span>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-2xl shadow-xs">
+                                        <span class="text-3xl block mb-1">🌱</span>
+                                        <span class="font-bold text-xs text-sage-800 block">2. Kecambah</span>
+                                        <span class="text-[11px] text-sage-500">Muncul akar &amp; tunas</span>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-2xl shadow-xs">
+                                        <span class="text-3xl block mb-1">🌿</span>
+                                        <span class="font-bold text-xs text-sage-800 block">3. Tumbuhan Muda</span>
+                                        <span class="text-[11px] text-sage-500">Batang &amp; daun tumbuh</span>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-2xl shadow-xs">
+                                        <span class="text-3xl block mb-1">🌻</span>
+                                        <span class="font-bold text-xs text-sage-800 block">4. Berbunga</span>
+                                        <span class="text-[11px] text-sage-500">Alat perkembangbiakan</span>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-2xl shadow-xs col-span-2 sm:col-span-1">
+                                        <span class="text-3xl block mb-1">🍎</span>
+                                        <span class="font-bold text-xs text-sage-800 block">5. Berbuah &amp; Berbiji</span>
+                                        <span class="text-[11px] text-sage-500">Menghasilkan biji baru</span>
+                                    </div>
+                                </div>
+                                <div class="bg-sun-100/70 p-3 rounded-2xl text-xs sm:text-sm text-sage-800">
+                                    <strong>🔍 Fakta Menarik:</strong> Kupu-kupu dan lebah membantu penyerbukan bunga agar bunga dapat berubah menjadi buah yang berisi biji!
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        tab: "3. Kebutuhan Tumbuh",
+                        title: "Apa yang Dibutuhkan Tumbuhan Agar Tumbuh Subur?",
+                        html: `
+                            <div class="max-w-4xl w-full space-y-4">
+                                <p class="text-sage-700 text-sm sm:text-base">
+                                    Agar siklus hidup tumbuhan berjalan baik dari kecambah hingga berbuah, tumbuhan memerlukan perawatan dan kondisi lingkungan yang tepat:
+                                </p>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                                    <div class="bg-sage-50 p-4 rounded-2xl border border-sage-200">
+                                        <span class="text-3xl block mb-1">💧</span>
+                                        <h4 class="font-bold text-sm text-sage-800">Air Cukup</h4>
+                                        <p class="text-xs text-sage-600 mt-1">Membantu biji berkecambah dan menyerap zat hara.</p>
+                                    </div>
+                                    <div class="bg-sage-50 p-4 rounded-2xl border border-sage-200">
+                                        <span class="text-3xl block mb-1">☀️</span>
+                                        <h4 class="font-bold text-sm text-sage-800">Cahaya Matahari</h4>
+                                        <p class="text-xs text-sage-600 mt-1">Digunakan daun untuk memasak makanan (fotosintesis).</p>
+                                    </div>
+                                    <div class="bg-sage-50 p-4 rounded-2xl border border-sage-200">
+                                        <span class="text-3xl block mb-1">🪴</span>
+                                        <h4 class="font-bold text-sm text-sage-800">Tanah Subur</h4>
+                                        <p class="text-xs text-sage-600 mt-1">Tempat akar berdiri tegak dan mendapat nutrisi.</p>
+                                    </div>
+                                    <div class="bg-sage-50 p-4 rounded-2xl border border-sage-200">
+                                        <span class="text-3xl block mb-1">🌬️</span>
+                                        <h4 class="font-bold text-sm text-sage-800">Udara Bersih</h4>
+                                        <p class="text-xs text-sage-600 mt-1">Tumbuhan membutuhkan karbon dioksida &amp; oksigen.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        tab: "4. Pelestarian Tumbuhan",
+                        title: "Upaya Melestarikan Tumbuhan & Rangkuman",
+                        html: `
+                            <div class="max-w-4xl w-full space-y-4">
+                                <p class="text-sage-700 text-sm sm:text-base">
+                                    Tumbuhan memberi kita oksigen, makanan, dan tempat tinggal bagi banyak hewan. Kita wajib menjaga kelestariannya!
+                                </p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                                    <div class="bg-sage-50 p-4 rounded-2xl border border-sage-200 space-y-1.5">
+                                        <h4 class="font-display font-bold text-sage-800">🌱 Cara Melestarikan Tumbuhan:</h4>
+                                        <p>✅ Menyiram tanaman di sekolah dan rumah secara teratur.</p>
+                                        <p>✅ Menanam kembali hutan yang gundul (<strong>reboisasi</strong>).</p>
+                                        <p>✅ Tidak memetik bunga atau menginjak tanaman sembarangan.</p>
+                                        <p>✅ Melindungi tumbuhan langka seperti Rafflesia di cagar alam.</p>
+                                    </div>
+                                    <div class="bg-sun-100/70 p-4 rounded-2xl border border-sun-300 flex flex-col justify-center">
+                                        <div>
+                                            <h4 class="font-display font-bold text-sage-900 mb-1">📌 Rangkuman Materi Tumbuhan</h4>
+                                            <p class="text-xs text-sage-800 leading-relaxed">
+                                                1. Siklus tumbuhan berbiji: Biji ➔ Kecambah ➔ Tumbuhan muda ➔ Berbunga ➔ Berbuah &amp; berbiji.<br>
+                                                2. Tumbuhan butuh air, cahaya matahari, tanah subur, dan udara.<br>
+                                                3. Reboisasi menjaga kelestarian tumbuhan.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        tab: "5. Video Pembelajaran",
+                        title: "Video Penguatan: Siklus Hidup Tumbuhan",
+                        html: `
+                            <div class="max-w-3xl w-full space-y-3 mx-auto">
+                                <p class="text-sage-700 text-xs sm:text-sm text-center">
+                                    Simak video pembelajaran berikut untuk melihat secara nyata tahapan pertumbuhan dan siklus hidup tumbuhan!
+                                </p>
+                                <div class="w-full aspect-video rounded-3xl overflow-hidden border-4 border-sage-200 shadow-lg bg-sage-900">
+                                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/bBr-CVYN8TE?si=G9w17mk1gA4uYMPm" title="Video Pembelajaran Siklus Hidup Tumbuhan" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                                </div>
+                                <div class="bg-sun-100/70 p-3 rounded-2xl border border-sun-300 text-xs text-sage-800 text-center">
+                                    🎉 Hebat! Kamu sudah menyelesaikan seluruh materi Siklus Hidup Tumbuhan.
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
+            }
+        };
+
+        function backToMateriMenu() {
+            appState.progress.activeMateriTopic = null;
+            document.getElementById('materi-menu-select').classList.remove('hidden');
+            document.getElementById('materi-slide-view').classList.add('hidden');
+            if (appState.progress.materiHewanOpened) {
+                document.getElementById('badge-materi-hewan').textContent = 'Sudah Dibuka ✔';
+            }
+            if (appState.progress.materiTumbuhanOpened) {
+                document.getElementById('badge-materi-tumbuhan').textContent = 'Sudah Dibuka ✔';
+            }
+            updateDashboardUI();
+        }
+
+        function openMateriTopic(topicKey) {
+            playSound('click');
+            appState.progress.materiOpened = true;
+            appState.progress.activeMateriTopic = topicKey;
+            appState.progress.materiSlide = 0;
+
+            if (topicKey === 'hewan') appState.progress.materiHewanOpened = true;
+            if (topicKey === 'tumbuhan') appState.progress.materiTumbuhanOpened = true;
+
+            document.getElementById('materi-menu-select').classList.add('hidden');
+            document.getElementById('materi-slide-view').classList.remove('hidden');
+            renderMateriSlide();
+            saveState();
+            updateDashboardUI();
+        }
+
+        function renderMateriSlide() {
+            const topicKey = appState.progress.activeMateriTopic || 'hewan';
+            const topicData = materiByTopic[topicKey];
+            const slides = topicData.slides;
+            const idx = appState.progress.materiSlide || 0;
+            const slide = slides[idx];
+
+            document.getElementById('materi-category-label').textContent = topicData.label;
+            document.getElementById('materi-topic-title').textContent = slide.title;
+            document.getElementById('materi-content-area').innerHTML = slide.html;
+
+            const pillsContainer = document.getElementById('materi-step-pills');
+            pillsContainer.innerHTML = slides.map((s, i) => `
+                <button onclick="jumpMateriSlide(${i})" class="px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${i === idx ? 'bg-sage-600 text-white shadow-xs' : 'bg-sage-100 text-sage-700 hover:bg-sage-200'}">
+                    ${s.tab}
+                </button>
+            `).join('');
+
+            document.getElementById('btn-materi-prev').disabled = (idx === 0);
+            const btnNext = document.getElementById('btn-materi-next');
+            if (idx === slides.length - 1) {
+                btnNext.innerHTML = `<span>Selesai Topik ✔</span>`;
+            } else {
+                btnNext.innerHTML = `<span>Berikutnya →</span>`;
+            }
+        }
+
+        function jumpMateriSlide(index) {
+            playSound('click');
+            appState.progress.materiSlide = index;
+            renderMateriSlide();
+            saveState();
+        }
+
+        function changeMateriSlide(delta) {
+            playSound('click');
+            const topicKey = appState.progress.activeMateriTopic || 'hewan';
+            const slides = materiByTopic[topicKey].slides;
+            const nextIdx = appState.progress.materiSlide + delta;
+            if (nextIdx >= 0 && nextIdx < slides.length) {
+                appState.progress.materiSlide = nextIdx;
+                renderMateriSlide();
+                saveState();
+            } else if (nextIdx >= slides.length) {
+                backToMateriMenu();
+            }
+        }
+
+        /* ---------------------------------------------------------
+           5. MENU BERMAIN GAMES (2 MENU KATEGORI: HEWAN & TUMBUHAN)
+        --------------------------------------------------------- */
+        let gameState = {
+            selectedTopic: null,
+            started: false,
+            missionIndex: 0,
+            score: 0,
+            selectedItem: null,
+            placedSlots: {},
+            selectedGoodIds: []
+        };
+
+        const missionsByTopic = {
+            hewan: {
+                title: "Petualangan Siklus Hidup Hewan",
+                badge: "🦋 Game Siklus Hidup Hewan",
+                desc: "Selesaikan 2 misi seru menyusun tahapan siklus hidup kupu-kupu dan menjaga kelestarian hewan!",
+                missions: [
+                    {
+                        id: 1,
+                        title: "Misi 1: Urutkan Siklus Kupu-Kupu",
+                        instruction: "Ketuk kartu tahapan di bawah, lalu ketuk kotak nomor urutan 1 sampai 4 yang benar!",
+                        hint: "Kupu-kupu bertelur di daun, menetas menjadi ulat, berubah menjadi kepompong, lalu menjadi kupu-kupu cantik.",
+                        slots: [
+                            { step: 1, label: "Tahap 1" },
+                            { step: 2, label: "Tahap 2" },
+                            { step: 3, label: "Tahap 3" },
+                            { step: 4, label: "Tahap 4" }
+                        ],
+                        items: [
+                            { id: "k3", text: "Kepompong (Pupa)", emoji: "🤎", correctSlot: 3 },
+                            { id: "k1", text: "Telur di Daun", emoji: "⚪", correctSlot: 1 },
+                            { id: "k4", text: "Kupu-Kupu Dewasa", emoji: "🦋", correctSlot: 4 },
+                            { id: "k2", text: "Ulat (Larva)", emoji: "🐛", correctSlot: 2 }
+                        ]
+                    },
+                    {
+                        id: 2,
+                        title: "Misi 2: Penjaga Kelestarian Hewan",
+                        instruction: "Pilih 3 tindakan yang BENAR untuk melindungi siklus hidup hewan di alam!",
+                        hint: "Pilih tindakan yang menjaga habitat air dan darat agar hewan dapat berkembang biak dengan aman.",
+                        isMultiSelect: true,
+                        options: [
+                            { id: "ph1", text: "Menjaga kebersihan sungai agar katak & ikan hidup", emoji: "🏞️", isGood: true, reason: "Sungai bersih menjaga telur dan berudu katak tetap hidup!" },
+                            { id: "ph2", text: "Menangkapi semua kupu-kupu di taman dengan jaring", emoji: "🕸️", isGood: false, reason: "Menangkap kupu-kupu secara liar mengganggu penyerbukan bunga." },
+                            { id: "ph3", text: "Membiarkan kepompong menggantung alami di pohon", emoji: "🤎", isGood: true, reason: "Kepompong akan tumbuh menjadi kupu-kupu dewasa dengan sendirinya!" },
+                            { id: "ph4", text: "Tidak merusak sarang burung di pepohonan", emoji: "🪺", isGood: true, reason: "Sarang yang aman melindungi telur dan anak burung!" },
+                            { id: "ph5", text: "Membuang sampah plastik ke kolam katak", emoji: "🚫", isGood: false, reason: "Sampah plastik mencemari tempat hidup berudu katak." }
+                        ]
+                    }
+                ]
+            },
+            tumbuhan: {
+                title: "Petualangan Siklus Hidup Tumbuhan",
+                badge: "🌻 Game Siklus Hidup Tumbuhan",
+                desc: "Selesaikan 2 misi seru menyusun urutan pertumbuhan tanaman berbiji dan merawat tumbuhan!",
+                missions: [
+                    {
+                        id: 1,
+                        title: "Misi 1: Urutkan Pertumbuhan Tanaman",
+                        instruction: "Bantu petani menyusun urutan siklus hidup tanaman kacang hijau dari awal hingga berbuah!",
+                        hint: "Tumbuhan dimulai dari biji yang ditanam, lalu muncul kecambah kecil, tumbuh daun muda, hingga dewasa dan berbunga.",
+                        slots: [
+                            { step: 1, label: "Awal (1)" },
+                            { step: 2, label: "Kedua (2)" },
+                            { step: 3, label: "Ketiga (3)" },
+                            { step: 4, label: "Akhir (4)" }
+                        ],
+                        items: [
+                            { id: "t4", text: "Tumbuhan Dewasa & Berbunga", emoji: "🌻", correctSlot: 4 },
+                            { id: "t2", text: "Kecambah Tumbuh Akar", emoji: "🌱", correctSlot: 2 },
+                            { id: "t1", text: "Biji Kacang Hijau", emoji: "🫘", correctSlot: 1 },
+                            { id: "t3", text: "Tanaman Muda Berdaun", emoji: "🌿", correctSlot: 3 }
+                        ]
+                    },
+                    {
+                        id: 2,
+                        title: "Misi 2: Sahabat Pelestari Tumbuhan",
+                        instruction: "Pilih 3 tindakan yang BENAR untuk merawat dan melestarikan tumbuhan!",
+                        hint: "Pilih tindakan yang memberi air, menjaga pohon, dan menanam kembali lahan gundul.",
+                        isMultiSelect: true,
+                        options: [
+                            { id: "pt1", text: "Menanam pohon di lahan gundul (reboisasi)", emoji: "🌳", isGood: true, reason: "Reboisasi menghijaukan kembali lingkungan kita!" },
+                            { id: "pt2", text: "Menyiram tanaman di sekolah secara rutin", emoji: "💧", isGood: true, reason: "Air membantu tumbuhan tumbuh subur dan berbunga!" },
+                            { id: "pt3", text: "Memetik bunga dan mencabut tanaman muda", emoji: "🚫", isGood: false, reason: "Mencabut tanaman muda memutus siklus hidup tumbuhan." },
+                            { id: "pt4", text: "Memberi pupuk dan sinar matahari yang cukup", emoji: "☀️", isGood: true, reason: "Cahaya matahari dan nutrisi membuat tanaman sehat!" },
+                            { id: "pt5", text: "Menginjak-injak bibit tanaman di taman", emoji: "👟", isGood: false, reason: "Bibit tanaman bisa mati jika terinjak." }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        function initGames(resetToMenu = false) {
+            if (resetToMenu) {
+                gameState = {
+                    selectedTopic: null,
+                    started: false,
+                    missionIndex: 0,
+                    score: 0,
+                    selectedItem: null,
+                    placedSlots: {},
+                    selectedGoodIds: []
+                };
+            }
+            document.getElementById('game-feedback-banner').classList.add('hidden');
+            updateGameHeader();
+            renderGameStage();
+        }
+
+        function backToGameMenu() {
+            playSound('click');
+            initGames(true);
+        }
+
+        function selectGameTopic(topicKey) {
+            playSound('click');
+            gameState = {
+                selectedTopic: topicKey,
+                started: false,
+                missionIndex: 0,
+                score: 0,
+                selectedItem: null,
+                placedSlots: {},
+                selectedGoodIds: []
+            };
+            document.getElementById('game-feedback-banner').classList.add('hidden');
+            updateGameHeader();
+            renderGameStage();
+        }
+
+        function restartCurrentGameTopic() {
+            playSound('click');
+            if (gameState.selectedTopic) {
+                startMissionPlay();
+            } else {
+                initGames(true);
+            }
+        }
+
+        function updateGameHeader() {
+            document.getElementById('game-score-display').textContent = gameState.score;
+            const tracker = document.getElementById('game-mission-tracker');
+            const badge = document.getElementById('game-category-badge');
+            const btnChange = document.getElementById('btn-change-game-menu');
+
+            if (!gameState.selectedTopic) {
+                badge.textContent = "🎮 Pilih Kategori Games";
+                tracker.innerHTML = "";
+                btnChange.classList.add('hidden');
+                return;
+            }
+
+            const topicData = missionsByTopic[gameState.selectedTopic];
+            badge.textContent = topicData.badge;
+            btnChange.classList.remove('hidden');
+
+            tracker.innerHTML = topicData.missions.map((m, idx) => {
+                let cls = "w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center ";
+                if (idx < gameState.missionIndex) cls += "bg-sage-600 text-white";
+                else if (idx === gameState.missionIndex && gameState.started) cls += "bg-sun-400 text-sage-900 ring-2 ring-sage-600";
+                else cls += "bg-sage-100 text-sage-500";
+                return `<span class="${cls}">${idx + 1}</span>`;
+            }).join('');
+        }
+
+        function startMissionPlay() {
+            playSound('click');
+            gameState.started = true;
+            gameState.missionIndex = 0;
+            gameState.score = 0;
+            gameState.selectedItem = null;
+            gameState.placedSlots = {};
+            gameState.selectedGoodIds = [];
+            document.getElementById('game-feedback-banner').classList.add('hidden');
+            updateGameHeader();
+            renderGameStage();
+        }
+
+        const positiveFeedbackList = [
+            "Hebat! Jawabanmu tepat!",
+            "Luar biasa! Kamu berhasil!",
+            "Keren! Terus pertahankan semangat belajarmu!",
+            "Bagus sekali! Kamu semakin memahami materi!"
+        ];
+
+        const constructiveFeedbackList = [
+            "Belum tepat, yuk coba pahami kembali petunjuknya.",
+            "Jangan menyerah! Mari kita pelajari lagi.",
+            "Hampir benar! Perhatikan kembali konsepnya."
+        ];
+
+        function getRandomFeedback(isCorrect) {
+            const list = isCorrect ? positiveFeedbackList : constructiveFeedbackList;
+            return list[Math.floor(Math.random() * list.length)];
+        }
+
+        function showGameFeedback(isCorrect, text) {
+            const banner = document.getElementById('game-feedback-banner');
+            banner.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-amber-100', 'text-amber-900');
+            if (isCorrect) {
+                banner.classList.add('bg-green-100', 'text-green-800');
+            } else {
+                banner.classList.add('bg-amber-100', 'text-amber-900');
+            }
+            banner.textContent = text;
+        }
+
+        function renderGameStage() {
+            const stage = document.getElementById('game-stage');
+
+            if (!gameState.selectedTopic) {
+                const scoreHewan = appState.progress.gameScoreHewan || 0;
+                const scoreTumbuhan = appState.progress.gameScoreTumbuhan || 0;
+                stage.innerHTML = `
+                    <div class="w-full max-w-4xl space-y-5 animate-pop">
+                        <div class="text-center space-y-1">
+                            <span class="text-xs font-bold uppercase tracking-wider bg-sun-200 text-sage-900 px-3 py-1 rounded-full">Pilih Tantangan Misi</span>
+                            <h3 class="text-2xl sm:text-3xl font-display font-bold text-sage-800">Pilih Permainan Edukatif</h3>
+                            <p class="text-sm text-sage-600">Pilih salah satu topik permainan di bawah ini untuk menguji pemahamanmu!</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <button onclick="selectGameTopic('hewan')" class="group text-left bg-sage-50 hover:bg-white rounded-3xl p-6 border-2 border-sage-200 hover:border-sun-500 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between cursor-pointer">
+                                <div>
+                                    <div class="flex items-center justify-between mb-4">
+                                        <div class="w-16 h-16 rounded-2xl bg-sun-100/70 group-hover:scale-105 border border-sun-300 p-1.5 flex items-center justify-center shadow-xs transition overflow-hidden">
+                                            <img src="https://i.imgur.com/cUFwCH7.png" alt="Ikon Games Siklus Hidup Hewan" class="w-full h-full object-contain rounded-xl" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                                            <span class="hidden text-4xl">🦋</span>
+                                        </div>
+                                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-sun-100 text-sage-800">Skor Terbaik: ${scoreHewan}</span>
+                                    </div>
+                                    <h4 class="text-xl font-display font-bold text-sage-800 mb-2">1. Games Siklus Hidup Hewan</h4>
+                                    <p class="text-sm text-sage-600 leading-relaxed">
+                                        Susun tahapan metamorfosis kupu-kupu dan selesaikan misi menjaga kelestarian hewan!
+                                    </p>
+                                </div>
+                                <div class="mt-5 pt-3 border-t border-sage-200 flex items-center justify-between text-sun-600 font-bold text-sm">
+                                    <span>Mainkan Misi Hewan</span>
+                                    <span class="group-hover:translate-x-1 transition-transform">▶</span>
+                                </div>
+                            </button>
+
+                            <button onclick="selectGameTopic('tumbuhan')" class="group text-left bg-sage-50 hover:bg-white rounded-3xl p-6 border-2 border-sage-200 hover:border-sage-600 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between cursor-pointer">
+                                <div>
+                                    <div class="flex items-center justify-between mb-4">
+                                        <div class="w-16 h-16 rounded-2xl bg-sage-100 group-hover:scale-105 border border-sage-300 p-1.5 flex items-center justify-center shadow-xs transition overflow-hidden">
+                                            <img src="https://i.imgur.com/CVLl32s.png" alt="Ikon Games Siklus Hidup Tumbuhan" class="w-full h-full object-contain rounded-xl" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                                            <span class="hidden text-4xl">🌱</span>
+                                        </div>
+                                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-sage-200 text-sage-800">Skor Terbaik: ${scoreTumbuhan}</span>
+                                    </div>
+                                    <h4 class="text-xl font-display font-bold text-sage-800 mb-2">2. Games Siklus Hidup Tumbuhan</h4>
+                                    <p class="text-sm text-sage-600 leading-relaxed">
+                                        Susun urutan pertumbuhan tanaman berbiji dan pilih tindakan merawat kelestarian tumbuhan!
+                                    </p>
+                                </div>
+                                <div class="mt-5 pt-3 border-t border-sage-200 flex items-center justify-between text-sage-700 font-bold text-sm">
+                                    <span>Mainkan Misi Tumbuhan</span>
+                                    <span class="group-hover:translate-x-1 transition-transform">▶</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const topicData = missionsByTopic[gameState.selectedTopic];
+            const missionsList = topicData.missions;
+
+            if (!gameState.started) {
+                stage.innerHTML = `
+                    <div class="text-center max-w-lg space-y-4 animate-pop">
+                        <div class="w-20 h-20 bg-sun-300 rounded-3xl flex items-center justify-center mx-auto text-4xl shadow">🏆</div>
+                        <h3 class="text-2xl sm:text-3xl font-display font-bold text-sage-800">${topicData.title}</h3>
+                        <p class="text-sm sm:text-base text-sage-600">
+                            ${topicData.desc}
+                        </p>
+                        <div class="bg-sage-50 p-3.5 rounded-2xl text-xs text-sage-700 border border-sage-200">
+                            💡 <strong>Cara Bermain:</strong> Ketuk kartu pilihan terlebih dahulu, lalu ketuk kotak jawaban yang sesuai. Bisa dimainkan dengan mouse maupun layar sentuh!
+                        </div>
+                        <div class="flex flex-wrap justify-center gap-3">
+                            <button onclick="backToGameMenu()" class="px-5 py-3.5 bg-sage-100 hover:bg-sage-200 text-sage-800 font-bold text-sm rounded-2xl cursor-pointer">
+                                ← Pilih Topik Lain
+                            </button>
+                            <button onclick="startMissionPlay()" class="px-8 py-3.5 bg-sage-600 hover:bg-sage-700 active:scale-95 text-white font-display font-bold text-lg rounded-2xl shadow-lg border-b-4 border-sage-800 cursor-pointer">
+                                MULAI PERMAINAN ▶
+                            </button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            if (gameState.missionIndex >= missionsList.length) {
+                if (gameState.selectedTopic === 'hewan' && gameState.score > (appState.progress.gameScoreHewan || 0)) {
+                    appState.progress.gameScoreHewan = gameState.score;
+                }
+                if (gameState.selectedTopic === 'tumbuhan' && gameState.score > (appState.progress.gameScoreTumbuhan || 0)) {
+                    appState.progress.gameScoreTumbuhan = gameState.score;
+                }
+                const combinedBest = (appState.progress.gameScoreHewan || 0) + (appState.progress.gameScoreTumbuhan || 0);
+                if (combinedBest > appState.progress.gameHighScore) {
+                    appState.progress.gameHighScore = combinedBest;
+                }
+                saveState();
+                updateDashboardUI();
+
+                const otherTopic = gameState.selectedTopic === 'hewan' ? 'tumbuhan' : 'hewan';
+                const otherLabel = gameState.selectedTopic === 'hewan' ? 'Game Tumbuhan 🌱' : 'Game Hewan 🦋';
+
+                stage.innerHTML = `
+                    <div class="text-center max-w-lg space-y-4 animate-pop">
+                        <div class="text-6xl">🎉🌟🏆</div>
+                        <h3 class="text-2xl sm:text-3xl font-display font-bold text-sage-800">Hebat, ${appState.studentName}!</h3>
+                        <p class="text-sage-600 text-sm sm:text-base">
+                            Kamu berhasil menyelesaikan seluruh misi pada <strong>${topicData.title}</strong>!
+                        </p>
+                        <div class="bg-sun-100 border-2 border-sun-400 rounded-2xl p-4">
+                            <span class="text-xs font-bold uppercase text-sage-700">Skor Misi Ini</span>
+                            <div class="text-4xl font-display font-bold text-sage-900">${gameState.score} Poin</div>
+                        </div>
+                        <div class="flex flex-wrap justify-center gap-2.5 pt-2">
+                            <button onclick="startMissionPlay()" class="px-4 py-2.5 bg-sun-400 hover:bg-sun-300 text-sage-900 font-bold text-sm rounded-xl cursor-pointer">Main Lagi</button>
+                            <button onclick="selectGameTopic('${otherTopic}')" class="px-4 py-2.5 bg-sage-100 hover:bg-sage-200 text-sage-800 font-bold text-sm rounded-xl cursor-pointer">Coba ${otherLabel}</button>
+                            <button onclick="navigateTo('evaluasi')" class="px-4 py-2.5 bg-sage-600 hover:bg-sage-700 text-white font-bold text-sm rounded-xl cursor-pointer">Evaluasi 📝</button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const mission = missionsList[gameState.missionIndex];
+            document.getElementById('game-hint-text').textContent = mission.hint;
+
+            if (mission.isMultiSelect) {
+                stage.innerHTML = `
+                    <div class="w-full max-w-3xl space-y-4 animate-pop">
+                        <div class="text-center">
+                            <h3 class="text-xl font-display font-bold text-sage-800">${mission.title}</h3>
+                            <p class="text-xs sm:text-sm text-sage-600">${mission.instruction}</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            ${mission.options.map(opt => {
+                                const isPicked = gameState.selectedGoodIds.includes(opt.id);
+                                return `
+                                    <button onclick="pickConservationOption('${opt.id}')" ${isPicked ? 'disabled' : ''} class="p-3.5 rounded-2xl border-2 text-left flex items-center gap-3 transition cursor-pointer ${isPicked ? 'bg-green-100 border-green-500 text-green-900' : 'bg-sage-50 hover:bg-sun-100/50 border-sage-200 text-sage-800'}">
+                                        <span class="text-3xl">${opt.emoji}</span>
+                                        <span class="text-sm font-bold flex-1">${opt.text}</span>
+                                        ${isPicked ? '<span class="text-green-600 font-bold">✔</span>' : ''}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                        <div class="text-center text-xs font-bold text-sage-600">
+                            Terkumpul: ${gameState.selectedGoodIds.length} / 3 Tindakan Pelestarian
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const placedItemIds = Object.values(gameState.placedSlots).map(i => i.id);
+            const remainingItems = mission.items.filter(i => !placedItemIds.includes(i.id));
+
+            stage.innerHTML = `
+                <div class="w-full max-w-4xl space-y-5 animate-pop">
+                    <div class="text-center">
+                        <h3 class="text-xl font-display font-bold text-sage-800">${mission.title}</h3>
+                        <p class="text-xs sm:text-sm text-sage-600">${mission.instruction}</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        ${mission.slots.map(slot => {
+                            const placed = gameState.placedSlots[slot.step];
+                            return `
+                                <button onclick="placeToSlot(${slot.step})" class="min-h-[115px] p-3 rounded-2xl border-2 border-dashed flex flex-col items-center justify-center text-center transition cursor-pointer ${placed ? 'bg-sage-100 border-sage-600 border-solid' : (gameState.selectedItem ? 'bg-sun-100/60 border-sun-500 animate-pulse' : 'bg-sage-50 border-sage-300')}">
+                                    <span class="text-xs font-bold uppercase text-sage-500 mb-1">${slot.label}</span>
+                                    ${placed ? `
+                                        <span class="text-3xl mb-1">${placed.emoji}</span>
+                                        <span class="text-xs font-bold text-sage-900">${placed.text}</span>
+                                    ` : `
+                                        <span class="text-xs text-sage-400 font-medium">Ketuk untuk meletakkan</span>
+                                    `}
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <div class="bg-sage-50 p-3.5 rounded-2xl border border-sage-200">
+                        <p class="text-xs font-bold text-sage-600 mb-2 text-center">Pilihan Kartu Tahapan (Ketuk salah satu):</p>
+                        <div class="flex flex-wrap justify-center gap-2.5">
+                            ${remainingItems.map(item => {
+                                const isSelected = gameState.selectedItem && gameState.selectedItem.id === item.id;
+                                return `
+                                    <button onclick="selectGameCard('${item.id}')" class="px-4 py-2.5 rounded-xl border-2 flex items-center gap-2 font-bold text-xs sm:text-sm transition cursor-pointer ${isSelected ? 'bg-sun-400 border-sage-800 text-sage-900 scale-105 shadow-md' : 'bg-white border-sage-300 hover:border-sage-500 text-sage-800'}">
+                                        <span class="text-xl">${item.emoji}</span>
+                                        <span>${item.text}</span>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectGameCard(itemId) {
+            playSound('click');
+            const mission = missionsByTopic[gameState.selectedTopic].missions[gameState.missionIndex];
+            gameState.selectedItem = mission.items.find(i => i.id === itemId);
+            renderGameStage();
+        }
+
+        function placeToSlot(slotStep) {
+            const mission = missionsByTopic[gameState.selectedTopic].missions[gameState.missionIndex];
+            if (gameState.placedSlots[slotStep]) return;
+
+            if (!gameState.selectedItem) {
+                playSound('wrong');
+                showGameFeedback(false, "Ketuk salah satu kartu tahapan di bawah terlebih dahulu ya!");
+                return;
+            }
+
+            if (gameState.selectedItem.correctSlot === slotStep) {
+                playSound('correct');
+                gameState.placedSlots[slotStep] = gameState.selectedItem;
+                gameState.selectedItem = null;
+                gameState.score += 25;
+                updateGameHeader();
+                showGameFeedback(true, `${getRandomFeedback(true)} Urutan tahapannya sesuai! (+25 poin)`);
+
+                if (Object.keys(gameState.placedSlots).length === mission.slots.length) {
+                    setTimeout(() => {
+                        gameState.missionIndex++;
+                        gameState.placedSlots = {};
+                        gameState.selectedItem = null;
+                        updateGameHeader();
+                        renderGameStage();
+                    }, 900);
+                } else {
+                    renderGameStage();
+                }
+            } else {
+                playSound('wrong');
+                showGameFeedback(false, `${getRandomFeedback(false)} Coba perhatikan urutan pertumbuhan makhluk hidup ini.`);
+            }
+        }
+
+        function pickConservationOption(optId) {
+            const mission = missionsByTopic[gameState.selectedTopic].missions[gameState.missionIndex];
+            const opt = mission.options.find(o => o.id === optId);
+            if (!opt) return;
+
+            if (opt.isGood) {
+                playSound('correct');
+                gameState.selectedGoodIds.push(opt.id);
+                gameState.score += 35;
+                updateGameHeader();
+                showGameFeedback(true, `${getRandomFeedback(true)} ${opt.reason} (+35 poin)`);
+
+                if (gameState.selectedGoodIds.length === 3) {
+                    playSound('win');
+                    setTimeout(() => {
+                        gameState.missionIndex++;
+                        updateGameHeader();
+                        renderGameStage();
+                    }, 1000);
+                } else {
+                    renderGameStage();
+                }
+            } else {
+                playSound('wrong');
+                showGameFeedback(false, `${getRandomFeedback(false)} ${opt.reason}`);
+            }
+        }
+
+        /* ---------------------------------------------------------
+           6. BANK SOAL EVALUASI (20 SOAL VARIATIF: PG, BENAR/SALAH, ISIAN, MENCOCOKKAN)
+        --------------------------------------------------------- */
+        const evalQuestions = [
+            {
+                type: "mc",
+                level: "Mudah",
+                q: "Tahapan pertumbuhan dan perkembangan makhluk hidup sejak lahir atau menetas hingga dewasa disebut ....",
+                options: ["Siklus hidup", "Rantai makanan", "Adaptasi lingkungan", "Perkembangbiakan buatan"],
+                answer: 0,
+                explain: "Siklus hidup (daur hidup) adalah seluruh tahapan perubahan makhluk hidup sejak lahir/menetas hingga dewasa."
+            },
+            {
+                type: "mc",
+                level: "Mudah",
+                q: "Hewan berikut ini yang mengalami metamorfosis sempurna adalah ....",
+                options: ["Ayam", "Kupu-kupu", "Kucing", "Belalang"],
+                answer: 1,
+                explain: "Kupu-kupu mengalami metamorfosis sempurna karena melewati tahap telur, ulat (larva), kepompong (pupa), dan kupu-kupu dewasa."
+            },
+            {
+                type: "tf",
+                level: "Mudah",
+                q: "Pernyataan Benar atau Salah:\nKucing dan ayam merupakan contoh hewan yang mengalami metamorfosis sempurna.",
+                options: ["Benar", "Salah"],
+                answer: 1,
+                explain: "Salah. Kucing dan ayam tidak mengalami metamorfosis karena bentuk anaknya sudah mirip dengan induknya sejak lahir/menetas."
+            },
+            {
+                type: "mc",
+                level: "Mudah",
+                q: "Tahapan siklus hidup kupu-kupu setelah menetas dari telur adalah ....",
+                options: ["Kepompong", "Kupu-kupu muda", "Ulat (larva)", "Nimfa"],
+                answer: 2,
+                explain: "Telur kupu-kupu menetas menjadi ulat (larva) yang aktif memakan dedaunan."
+            },
+            {
+                type: "fill",
+                level: "Mudah",
+                q: "Isian Singkat:\nSebagian besar tumbuhan berbiji seperti mangga dan kacang hijau memulai siklus hidupnya dari bagian yang ditanam di tanah yaitu ....",
+                placeholder: "Ketik jawabanmu di sini (contoh: akar)...",
+                acceptedAnswers: ["biji", "bijinya"],
+                displayAnswer: "Biji",
+                explain: "Tumbuhan berbiji memulai pertumbuhannya dari biji yang berkecambah ketika mendapat air dan cahaya."
+            },
+            {
+                type: "mc",
+                level: "Mudah",
+                q: "Hewan muda pada metamorfosis tidak sempurna yang bentuknya sudah mirip induknya tetapi belum bersayap disebut ....",
+                options: ["Larva", "Pupa", "Nimfa", "Berudu"],
+                answer: 2,
+                explain: "Nimfa adalah tahapan hewan muda pada metamorfosis tidak sempurna seperti belalang dan kecoak."
+            },
+            {
+                type: "match",
+                level: "Sedang",
+                q: "Mencocokkan Pasangan:\nPasangkan jenis hewan berikut dengan jenis siklus hidupnya yang tepat!",
+                leftItems: ["Kupu-kupu", "Belalang", "Ayam"],
+                rightOptions: ["Tanpa metamorfosis", "Metamorfosis sempurna", "Metamorfosis tidak sempurna"],
+                answer: [1, 2, 0],
+                explain: "Kupu-kupu mengalami metamorfosis sempurna, belalang metamorfosis tidak sempurna, dan ayam tanpa metamorfosis."
+            },
+            {
+                type: "mc",
+                level: "Sedang",
+                q: "Perbedaan utama antara metamorfosis sempurna dan metamorfosis tidak sempurna adalah keberadaan fase ....",
+                options: ["Telur", "Pupa (kepompong)", "Hewan dewasa", "Makan tumbuhan"],
+                answer: 1,
+                explain: "Metamorfosis sempurna selalu melewati fase pupa (kepompong), sedangkan metamorfosis tidak sempurna tidak."
+            },
+            {
+                type: "mc",
+                level: "Sedang",
+                q: "Urutan siklus hidup katak yang tepat adalah ....",
+                options: [
+                    "Telur ➔ Berudu ➔ Katak berekor ➔ Katak dewasa",
+                    "Telur ➔ Kepompong ➔ Berudu ➔ Katak dewasa",
+                    "Berudu ➔ Telur ➔ Katak muda ➔ Katak dewasa",
+                    "Telur ➔ Nimfa ➔ Katak berekor ➔ Katak dewasa"
+                ],
+                answer: 0,
+                explain: "Katak bertelur di air, menetas menjadi berudu (kecebong), tumbuh kaki menjadi katak berekor, lalu menjadi katak dewasa."
+            },
+            {
+                type: "tf",
+                level: "Sedang",
+                q: "Pernyataan Benar atau Salah:\nBelalang dan kecoak mengalami 3 tahapan siklus hidup yaitu telur, nimfa, dan hewan dewasa (imago).",
+                options: ["Benar", "Salah"],
+                answer: 0,
+                explain: "Benar. Belalang dan kecoak mengalami metamorfosis tidak sempurna yang terdiri dari 3 tahap tanpa kepompong."
+            },
+            {
+                type: "fill",
+                level: "Sedang",
+                q: "Isian Singkat:\nSiti menanam biji kacang hijau di kapas basah. Setelah 3 hari muncul akar dan tunas kecil. Fase awal pertumbuhan biji ini disebut ....",
+                placeholder: "Ketik satu kata jawabanmu...",
+                acceptedAnswers: ["kecambah", "berkecambah", "perkecambahan"],
+                displayAnswer: "Kecambah / Berkecambah",
+                explain: "Biji yang mulai tumbuh akar dan tunas daun kecil disebut kecambah (proses berkecambah)."
+            },
+            {
+                type: "mc",
+                level: "Sedang",
+                q: "Pada siklus hidup nyamuk, jentik-jentik nyamuk hidup di ....",
+                options: ["Dedaunan kering", "Genangan air", "Dalam tanah", "Batang pohon"],
+                answer: 1,
+                explain: "Nyamuk bertelur di air dan menetas menjadi larva (jentik nyamuk) yang hidup di genangan air."
+            },
+            {
+                type: "mc",
+                level: "Sedang",
+                q: "Mengapa petani sering merasa terbantu dengan adanya kupu-kupu dewasa di kebun?",
+                options: [
+                    "Karena kupu-kupu memakan semua daun tanaman",
+                    "Karena kupu-kupu membantu proses penyerbukan bunga",
+                    "Karena kupu-kupu menggali tanah kebun",
+                    "Karena kupu-kupu mengusir hujan"
+                ],
+                answer: 1,
+                explain: "Kupu-kupu dewasa menghisap nektar dan membantu penyerbukan bunga agar tumbuhan dapat berbuah."
+            },
+            {
+                type: "match",
+                level: "Menantang",
+                q: "Mencocokkan Tahapan & Fungsi:\nPasangkan tahapan siklus hidup berikut dengan ciri atau perannya yang tepat!",
+                leftItems: ["Ulat (Larva)", "Kepompong (Pupa)", "Bunga Tumbuhan"],
+                rightOptions: ["Berpuasa sambil berubah bentuk", "Alat perkembangbiakan penghasil buah & biji", "Aktif makan daun untuk menyimpan energi"],
+                answer: [2, 0, 1],
+                explain: "Ulat aktif makan daun, kepompong adalah fase istirahat/perubahan bentuk, dan bunga berperan menghasilkan buah serta biji."
+            },
+            {
+                type: "mc",
+                level: "Menantang",
+                q: "Di kebun sekolah, banyak ulat memakan daun tanaman bunga. Jika semua ulat dibasmi habis, dampak yang akan terjadi beberapa minggu kemudian adalah ....",
+                options: [
+                    "Jumlah kupu-kupu indah di taman akan berkurang",
+                    "Bunga akan semakin cepat berbuah",
+                    "Banyak kepompong muncul di pohon",
+                    "Belalang akan berubah menjadi kupu-kupu"
+                ],
+                answer: 0,
+                explain: "Ulat adalah tahap larva sebelum menjadi kepompong dan kupu-kupu. Jika semua ulat hilang, tidak ada lagi yang tumbuh menjadi kupu-kupu."
+            },
+            {
+                type: "tf",
+                level: "Menantang",
+                q: "Pernyataan Benar atau Salah:\nMembuang sampah plastik dan limbah ke sungai tidak memengaruhi siklus hidup katak karena katak dewasa hidup di darat.",
+                options: ["Benar", "Salah"],
+                answer: 1,
+                explain: "Salah. Katak bertelur dan menjalani fase berudu di dalam air. Jika sungai tercemar, telur dan berudu katak akan mati."
+            },
+            {
+                type: "mc",
+                level: "Menantang",
+                q: "Edo menemukan kepompong menggantung di ranting pohon mangga. Apa yang sebaiknya dilakukan Edo agar siklus hidup hewan tersebut berhasil?",
+                options: [
+                    "Membawanya pulang dan menyimpannya di dalam kotak tertutup",
+                    "Membiarkannya tetap menggantung di ranting tanpa diganggu",
+                    "Membuka kulit kepompong agar kupu-kupu cepat keluar",
+                    "Menyiramnya dengan air sabun"
+                ],
+                answer: 1,
+                explain: "Kepompong harus dibiarkan di habitat alaminya sampai kupu-kupu siap keluar dengan sendirinya."
+            },
+            {
+                type: "mc",
+                level: "Menantang",
+                q: "Penebangan hutan secara liar dapat mengancam kelestarian orangutan dan burung rangkong karena ....",
+                options: [
+                    "Hewan-hewan tersebut kehilangan tempat tinggal dan sumber makanan",
+                    "Hewan hutan suka tinggal di perkotaan yang ramai",
+                    "Pohon di hutan menghalangi hewan berkembang biak",
+                    "Hutan yang gundul membuat tanah lebih subur"
+                ],
+                answer: 0,
+                explain: "Hutan adalah habitat alami tempat hewan berlindung, mencari makan, dan berkembang biak."
+            },
+            {
+                type: "fill",
+                level: "Menantang",
+                q: "Isian Singkat:\nKegiatan menanam kembali pohon-pohon di hutan atau lahan yang gundul untuk menjaga kelestarian hewan dan tumbuhan disebut ....",
+                placeholder: "Ketik istilahnya (contoh: reboisasi)...",
+                acceptedAnswers: ["reboisasi", "penghijauan"],
+                displayAnswer: "Reboisasi / Penghijauan",
+                explain: "Reboisasi adalah penanaman kembali hutan yang gundul agar habitat makhluk hidup tetap terjaga."
+            },
+            {
+                type: "mc",
+                level: "Menantang",
+                q: "Sebagai murid kelas 3 SD, perilaku sehari-hari yang paling tepat untuk menjaga kelestarian tumbuhan di lingkungan sekolah adalah ....",
+                options: [
+                    "Memetik daun tanaman untuk mainan saat istirahat",
+                    "Menyiram tanaman di taman kelas sesuai jadwal piket",
+                    "Membuang bungkus jajanan ke dalam pot bunga",
+                    "Menginjak rumput yang baru ditanam"
+                ],
+                answer: 1,
+                explain: "Menyiram dan merawat tanaman secara rutin membantu tumbuhan tumbuh sehat hingga berbunga dan berbuah."
+            }
+        ];
+
+        let evalState = {
+            currentIndex: 0,
+            userAnswers: new Array(evalQuestions.length).fill(null)
+        };
+
+        function isQuestionAnswered(idx) {
+            const q = evalQuestions[idx];
+            const ans = evalState.userAnswers[idx];
+            if (ans === null || ans === undefined) return false;
+            if (q.type === 'fill') return ans.trim().length > 0;
+            if (q.type === 'match') return Array.isArray(ans) && ans.every(v => v !== null && v !== "");
+            return true;
+        }
+
+        function checkQuestionCorrect(idx) {
+            const q = evalQuestions[idx];
+            const ans = evalState.userAnswers[idx];
+            if (!isQuestionAnswered(idx)) return false;
+
+            if (q.type === 'mc' || q.type === 'tf') {
+                return ans === q.answer;
+            } else if (q.type === 'fill') {
+                const cleaned = ans.trim().toLowerCase();
+                return q.acceptedAnswers.includes(cleaned);
+            } else if (q.type === 'match') {
+                return q.answer.every((correctIdx, i) => Number(ans[i]) === correctIdx);
+            }
+            return false;
+        }
+
+        function initEvaluation() {
+            evalState.currentIndex = 0;
+            renderEvalQuestion();
+        }
+
+        function retryEvaluation() {
+            evalState = {
+                currentIndex: 0,
+                userAnswers: new Array(evalQuestions.length).fill(null)
+            };
+            showView('evaluasi');
+            renderEvalQuestion();
+        }
+
+        function renderEvalQuestion() {
+            const idx = evalState.currentIndex;
+            const qObj = evalQuestions[idx];
+
+            document.getElementById('eval-current-num').textContent = idx + 1;
+
+            const pills = document.getElementById('eval-number-pills');
+            pills.innerHTML = evalQuestions.map((_, i) => {
+                const answered = isQuestionAnswered(i);
+                let cls = "w-6 h-6 sm:w-7 sm:h-7 rounded-lg text-xs font-bold transition cursor-pointer ";
+                if (i === idx) cls += "bg-sun-400 text-sage-900 ring-2 ring-sage-700";
+                else if (answered) cls += "bg-sage-600 text-white";
+                else cls += "bg-sage-100 text-sage-600 hover:bg-sage-200";
+                return `<button onclick="jumpEvalQuestion(${i})" class="${cls}">${i + 1}</button>`;
+            }).join('');
+
+            let levelColor = "bg-green-100 text-green-800";
+            if (qObj.level === "Sedang") levelColor = "bg-sun-100 text-sage-900";
+            if (qObj.level === "Menantang") levelColor = "bg-orange-100 text-orange-800";
+
+            const typeLabels = {
+                mc: "Pilihan Ganda",
+                tf: "Benar / Salah",
+                fill: "Isian Singkat",
+                match: "Mencocokkan"
+            };
+
+            let inputAreaHTML = "";
+            const letters = ['A', 'B', 'C', 'D'];
+
+            if (qObj.type === "mc" || qObj.type === "tf") {
+                inputAreaHTML = `
+                    <div class="space-y-2.5 pt-1">
+                        ${qObj.options.map((opt, optIdx) => {
+                            const selected = evalState.userAnswers[idx] === optIdx;
+                            return `
+                                <button onclick="selectEvalOption(${optIdx})" class="w-full p-3.5 rounded-2xl border-2 text-left flex items-center gap-3 transition cursor-pointer ${selected ? 'bg-sage-600 border-sage-800 text-white shadow-md' : 'bg-white border-sage-200 hover:border-sage-400 text-sage-800'}">
+                                    <span class="w-8 h-8 rounded-xl flex items-center justify-center font-display font-bold text-sm shrink-0 ${selected ? 'bg-sun-400 text-sage-900' : 'bg-sage-100 text-sage-700'}">
+                                        ${letters[optIdx]}
+                                    </span>
+                                    <span class="text-sm sm:text-base font-medium">${opt}</span>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            } else if (qObj.type === "fill") {
+                const currentVal = evalState.userAnswers[idx] || "";
+                inputAreaHTML = `
+                    <div class="pt-2 space-y-2">
+                        <label class="block text-xs font-bold text-sage-600">Tuliskan jawaban singkatmu pada kolom di bawah ini:</label>
+                        <input type="text" id="eval-fill-input" value="${currentVal.replace(/"/g, '&quot;')}" oninput="updateEvalFill(this.value)" placeholder="${qObj.placeholder}" class="w-full px-4 py-3.5 rounded-2xl border-2 border-sage-300 focus:border-sage-600 focus:outline-none bg-white text-sage-900 font-bold text-base">
+                    </div>
+                `;
+            } else if (qObj.type === "match") {
+                const currentMatches = Array.isArray(evalState.userAnswers[idx]) ? evalState.userAnswers[idx] : [null, null, null];
+                inputAreaHTML = `
+                    <div class="space-y-2.5 pt-1">
+                        ${qObj.leftItems.map((leftText, rowIdx) => `
+                            <div class="bg-white p-3 rounded-2xl border-2 border-sage-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <span class="font-bold text-sage-800 text-sm sm:text-base flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-lg bg-sage-100 text-sage-700 text-xs flex items-center justify-center">${rowIdx + 1}</span>
+                                    ${leftText}
+                                </span>
+                                <select onchange="updateEvalMatch(${rowIdx}, this.value)" class="px-3 py-2 rounded-xl border-2 border-sage-300 focus:border-sage-600 bg-sage-50 text-sage-900 font-semibold text-xs sm:text-sm cursor-pointer">
+                                    <option value="">-- Pilih Pasangan --</option>
+                                    ${qObj.rightOptions.map((rOpt, rIdx) => `
+                                        <option value="${rIdx}" ${currentMatches[rowIdx] !== null && Number(currentMatches[rowIdx]) === rIdx ? 'selected' : ''}>${rOpt}</option>
+                                    `).join('')}
+                                </select>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            const container = document.getElementById('eval-question-container');
+            container.innerHTML = `
+                <div class="bg-sage-50/70 border-2 border-sage-200 rounded-3xl p-5 sm:p-6 space-y-4 animate-pop">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold px-3 py-1 rounded-full ${levelColor}">Tingkat: ${qObj.level}</span>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-sage-200 text-sage-800">${typeLabels[qObj.type]}</span>
+                        </div>
+                        <span class="text-xs text-sage-500 font-semibold">Jawab dengan teliti</span>
+                    </div>
+                    <p class="text-base sm:text-lg font-bold text-sage-900 whitespace-pre-line leading-relaxed">
+                        ${idx + 1}. ${qObj.q}
+                    </p>
+                    ${inputAreaHTML}
+                </div>
+            `;
+
+            updateEvalAnsweredCounter();
+
+            document.getElementById('btn-eval-prev').disabled = (idx === 0);
+            const isLast = (idx === evalQuestions.length - 1);
+            document.getElementById('btn-eval-next').classList.toggle('hidden', isLast);
+            document.getElementById('btn-eval-submit').classList.toggle('hidden', !isLast);
+        }
+
+        function updateEvalAnsweredCounter() {
+            let count = 0;
+            for (let i = 0; i < evalQuestions.length; i++) {
+                if (isQuestionAnswered(i)) count++;
+            }
+            document.getElementById('eval-answered-count').textContent = `Terjawab: ${count} / ${evalQuestions.length}`;
+        }
+
+        function selectEvalOption(optIdx) {
+            playSound('click');
+            evalState.userAnswers[evalState.currentIndex] = optIdx;
+            renderEvalQuestion();
+        }
+
+        function updateEvalFill(val) {
+            evalState.userAnswers[evalState.currentIndex] = val;
+            updateEvalAnsweredCounter();
+            const pills = document.getElementById('eval-number-pills').children;
+            if (pills[evalState.currentIndex]) {
+                pills[evalState.currentIndex].className = "w-6 h-6 sm:w-7 sm:h-7 rounded-lg text-xs font-bold transition cursor-pointer bg-sun-400 text-sage-900 ring-2 ring-sage-700";
+            }
+        }
+
+        function updateEvalMatch(rowIdx, val) {
+            playSound('click');
+            const idx = evalState.currentIndex;
+            if (!Array.isArray(evalState.userAnswers[idx])) {
+                evalState.userAnswers[idx] = [null, null, null];
+            }
+            evalState.userAnswers[idx][rowIdx] = val === "" ? null : Number(val);
+            renderEvalQuestion();
+        }
+
+        function jumpEvalQuestion(index) {
+            playSound('click');
+            evalState.currentIndex = index;
+            renderEvalQuestion();
+        }
+
+        function changeEvalQuestion(delta) {
+            playSound('click');
+            const next = evalState.currentIndex + delta;
+            if (next >= 0 && next < evalQuestions.length) {
+                evalState.currentIndex = next;
+                renderEvalQuestion();
+            }
+        }
+
+        function finishEvaluation() {
+            let unanswered = 0;
+            for (let i = 0; i < evalQuestions.length; i++) {
+                if (!isQuestionAnswered(i)) unanswered++;
+            }
+            if (unanswered > 0) {
+                playSound('wrong');
+                document.getElementById('eval-warn-text').textContent = `Masih ada ${unanswered} soal yang belum kamu jawab lengkap. Apakah kamu yakin ingin mengumpulkan sekarang?`;
+                openModal('modal-eval-warn');
+            } else {
+                confirmFinishEvaluation();
+            }
+        }
+
+        function confirmFinishEvaluation() {
+            closeModal('modal-eval-warn');
+            playSound('win');
+
+            let correctCount = 0;
+            evalQuestions.forEach((q, i) => {
+                if (checkQuestionCorrect(i)) correctCount++;
+            });
+
+            const total = evalQuestions.length;
+            const wrongCount = total - correctCount;
+            const finalScore = Math.round((correctCount / total) * 100);
+
+            appState.progress.evalDone = true;
+            appState.progress.evalScore = finalScore;
+            saveState();
+
+            document.getElementById('res-student-name').textContent = appState.studentName;
+            document.getElementById('res-student-class').textContent = `${appState.studentClass} • Mata Pelajaran IPAS`;
+            document.getElementById('res-score').textContent = finalScore;
+            document.getElementById('res-percent').textContent = `Persentase Benar: ${finalScore}%`;
+            document.getElementById('res-correct').textContent = correctCount;
+            document.getElementById('res-wrong').textContent = wrongCount;
+
+            let feedbackMsg = "";
+            if (finalScore >= 85) {
+                feedbackMsg = `🌟 Luar biasa, ${appState.studentName}! Kamu berhasil memahami siklus hidup hewan, tumbuhan, dan cara melestarikannya dengan sangat baik!`;
+            } else if (finalScore >= 70) {
+                feedbackMsg = `👏 Bagus sekali, ${appState.studentName}! Kamu semakin memahami materi. Yuk baca pembahasan di bawah agar nilaimu makin sempurna!`;
+            } else {
+                feedbackMsg = `💪 Jangan menyerah, ${appState.studentName}! Mari kita pelajari lagi materi dan pembahasan soal di bawah, lalu coba ulangi evaluasinya ya!`;
+            }
+            document.getElementById('res-feedback-box').textContent = feedbackMsg;
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const reviewList = document.getElementById('res-review-list');
+            reviewList.innerHTML = evalQuestions.map((q, i) => {
+                const userAns = evalState.userAnswers[i];
+                const answered = isQuestionAnswered(i);
+                const isCorrect = checkQuestionCorrect(i);
+
+                let userText = "Tidak dijawab";
+                let correctText = "";
+
+                if (q.type === 'mc' || q.type === 'tf') {
+                    if (answered) userText = `${letters[userAns]}. ${q.options[userAns]}`;
+                    correctText = `${letters[q.answer]}. ${q.options[q.answer]}`;
+                } else if (q.type === 'fill') {
+                    if (answered) userText = userAns.trim();
+                    correctText = q.displayAnswer;
+                } else if (q.type === 'match') {
+                    if (answered) {
+                        userText = q.leftItems.map((l, idxRow) => `${l} ➔ ${q.rightOptions[userAns[idxRow]]}`).join('; ');
+                    }
+                    correctText = q.leftItems.map((l, idxRow) => `${l} ➔ ${q.rightOptions[q.answer[idxRow]]}`).join('; ');
+                }
+
+                return `
+                    <div class="p-3.5 rounded-2xl border ${isCorrect ? 'bg-green-50/70 border-green-200' : 'bg-red-50/70 border-red-200'} text-xs sm:text-sm">
+                        <div class="flex items-start justify-between gap-2 font-bold text-sage-900 mb-1">
+                            <span>${i + 1}. ${q.q}</span>
+                            <span class="shrink-0 px-2 py-0.5 rounded-lg text-xs ${isCorrect ? 'bg-green-200 text-green-900' : 'bg-red-200 text-red-900'}">
+                                ${isCorrect ? '✔ Benar' : '✘ Kurang Tepat'}
+                            </span>
+                        </div>
+                        <p class="text-sage-700">Jawabanmu: <strong>${userText}</strong></p>
+                        ${!isCorrect ? `<p class="text-green-800">Jawaban Benar: <strong>${correctText}</strong></p>` : ''}
+                        <p class="text-sage-600 mt-1 italic">💡 Pembahasan: ${q.explain}</p>
+                    </div>
+                `;
+            }).join('');
+
+            showView('result');
+        }
+
+        /* ---------------------------------------------------------
+           7. INISIALISASI SAAT HALAMAN DIMUAT
+        --------------------------------------------------------- */
+        window.onload = function () {
+            loadState();
+            if (appState.studentName) {
+                document.getElementById('input-name').value = appState.studentName;
+                document.getElementById('input-class').value = appState.studentClass;
+            }
+            showView('welcome', false);
+        };
+    </script>
+</body>
+</html>
